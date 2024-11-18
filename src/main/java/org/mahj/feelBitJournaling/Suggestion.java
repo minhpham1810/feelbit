@@ -47,6 +47,9 @@ public class Suggestion {
     private static final String ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1" +
             ".5-flash-latest:generateContent?key=" + API_KEY;
 
+    public Suggestion(String s) {
+    }
+
     public static void main(String[] args) {
         System.out.println("Welcome to FeelBit!");
         System.out.print("Tell me how you are feeling today:");
@@ -120,5 +123,8 @@ public class Suggestion {
             }
         }
         return "No response text available.";
+    }
+
+    public boolean getSuggestionText() {
     }
 }
