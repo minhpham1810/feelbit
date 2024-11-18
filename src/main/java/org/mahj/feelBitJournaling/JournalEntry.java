@@ -36,14 +36,33 @@ public class JournalEntry {
 
     private LocalDateTime entryDate;
 
+    private Emoji emoji;
+
+    public JsonObject getContent() {
+        return content;
+    }
+
+    public int getEntryId() {
+        return entryId;
+    }
+
+    public LocalDateTime getEntryDate() {
+        return entryDate;
+    }
+
+    public Emoji getEmoji() {
+        return emoji;
+    }
+
     /**
      * Constructor for journal entry
      */
     public JournalEntry() {
 
-        this.content = new JsonObject();
+        this.content = null;
         this.entryId = 0;
         this.entryDate = LocalDateTime.now();
+        this.emoji = null;
     }
 
     /**

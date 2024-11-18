@@ -25,6 +25,8 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Scanner;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -42,13 +44,22 @@ public class Suggestion {
     private static final String ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1" +
             ".5-flash-latest:generateContent?key=" + API_KEY;
 
+    public static void main(String[] args) {
+        System.out.println("Welcome to FeelBit!");
+        System.out.print("Tell me how you are feeling today:");
+        String response = getApiResponse();
+        System.out.println("Processing your entry...");
 
+
+        String generatedText = parseGeneratedText(response);
+
+        System.out.println("Response: " + generatedText);
+    }
     /**
      * Returns the AI's response to user's journal entry
-     * @param journalEntry user's entry
      * @return the {@link String} representing AI's response
      */
-    private static String getApiResponse(String journalEntry) {
+    private static String getApiResponse() {
         try {
             HttpURLConnection conn = loadJournalEntry();
 
@@ -58,7 +69,7 @@ public class Suggestion {
                 while ((responseLine = br.readLine()) != null) {
                     response.append(responseLine.trim());
                 }
-                return parseGeneratedText(response.toString());
+                return response.toString();
             }
         } catch (Exception e) {
             e.printStackTrace();
@@ -83,7 +94,7 @@ public class Suggestion {
         requestJson.getUserPrompt();
 
         try (OutputStream os = conn.getOutputStream()) {
-            byte[] input = requestJson.toString().getBytes(StandardCharsets.UTF_8);
+            byte[] input = requestJson.getContent().toString().getBytes(StandardCharsets.UTF_8);
             os.write(input, 0, input.length);
         }
         return conn;
