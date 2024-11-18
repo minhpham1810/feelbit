@@ -47,6 +47,9 @@ dependencies {
 
     implementation 'org.postgresql:postgresql:42.7.4' // Ensure the version matches your PostgreSQL version
 
+    implementation platform('com.google.cloud:libraries-bom:26.43.0')
+    implementation 'com.google.code.gson:gson:2.8.9'
+
 
 }
 
