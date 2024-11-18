@@ -36,7 +36,7 @@ public class UserLogin {
      * Asks the user for their login credentials and returns true
      * if they successfully login.
      */
-    public static void login(){
+    public static Boolean login(){
         Scanner scnr = new Scanner(System.in);
 
         while (loginAttempts > 0) {
@@ -57,7 +57,7 @@ public class UserLogin {
                 ResultSet rs = pstmt.executeQuery();
                 if (rs.next()) {
                     System.out.println("Login successful!");
-                    return; // Exit the method
+                    return true; // Exit the method
                 }
                 // Give user chances to login again if the credentials are not
                 // working and lock the system after 3 trials.
@@ -76,5 +76,6 @@ public class UserLogin {
                 e.printStackTrace();
             }
         }
+        return false;
     }
 }

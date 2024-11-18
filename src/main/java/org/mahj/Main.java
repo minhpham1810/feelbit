@@ -1,5 +1,6 @@
 package org.mahj;
 
+import org.mahj.feelBitJournaling.JournalEntry;
 import org.mahj.feelBitLogin.*;
 
 import java.util.Scanner;
@@ -16,9 +17,19 @@ public class Main {
             switch (scanner.next()) {
                 case "1":
                     UserCreateAccount.createAccount();
+                    break;
                 case "2":
-                    UserLogin.login();
+                    if (UserLogin.login()) {
+                        JournalEntry journal = new JournalEntry();
+                        journal.getUserPrompt();
+                        return;
+                    }
+                    else {
+                        System.out.println("Login failed!");
+                }
             }
         }
+
+
     }
 }

@@ -34,14 +34,11 @@ import com.google.gson.JsonParser;
  */
 public class Suggestion {
 
-    /**
-     * Our API key
-     */
+    /** Our API key */
     private static final String API_KEY = "AIzaSyDLay1OVMSqQD1wWsk70QpmnWOmj4otwGc";
 
-    /**
-     * The link used to call the API
-     */
+    /** The link used to call the API */
+
     private static final String ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1" +
             ".5-flash-latest:generateContent?key=" + API_KEY;
 
@@ -70,7 +67,7 @@ public class Suggestion {
     }
 
     /**
-     * Send a HTTP request with user entry to the API
+     * Send an HTTP request with user entry to the API
      * @return The {@link HttpURLConnection} awaiting response
      * @throws IOException when connection fails
      */
