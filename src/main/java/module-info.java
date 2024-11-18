@@ -6,5 +6,6 @@ module csci205_final_project {
     requires javafx.controls;
     requires javafx.fxml;
     requires org.postgresql.jdbc;
+    requires com.google.gson;
 }
 
