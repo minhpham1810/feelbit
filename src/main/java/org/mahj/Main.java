@@ -1,35 +1,44 @@
 package org.mahj;
 
-import org.mahj.feelBitJournaling.JournalEntry;
 import org.mahj.feelBitLogin.*;
 
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-
+        MongoLogin loginService = new MongoLogin();
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("******** feelBIT APP ********");
-        System.out.println("(1) Create Account | (2) login");
+        while (true) {
+            System.out.println("\nChoose an option:");
+            System.out.println("1. Create Account");
+            System.out.println("2. Login");
+            System.out.println("3. Exit");
+            int choice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
 
-        while (scanner.hasNext()) {
-            switch (scanner.next()) {
-                case "1":
-                    UserCreateAccount.createAccount();
+            if (choice == 3) {
+                MongoDBConnect.closeConnection();
+                System.out.println("Exiting...");
+                break;
+            }
+
+            System.out.print("Enter username: ");
+            String username = scanner.nextLine();
+            System.out.print("Enter password: ");
+            String password = scanner.nextLine();
+
+            switch (choice) {
+                case 1:
+                    loginService.createAccount(username, password);
                     break;
-                case "2":
-                    if (UserLogin.login()) {
-                        JournalEntry journal = new JournalEntry();
-                        journal.getUserPrompt();
-                        return;
-                    }
-                    else {
-                        System.out.println("Login failed!");
-                }
+                case 2:
+                    loginService.login(username, password);
+                    break;
+                default:
+                    System.out.println("Invalid choice. Try again.");
             }
         }
-
-
+        scanner.close();
     }
 }

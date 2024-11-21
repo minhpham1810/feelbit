@@ -5,7 +5,10 @@ module csci205_final_project {
     requires javafx.graphics;
     requires javafx.controls;
     requires javafx.fxml;
-    requires org.postgresql.jdbc;
+//    requires org.postgresql.jdbc;
     requires com.google.gson;
+    requires org.mongodb.driver.sync.client;
+    requires org.mongodb.driver.core;
+    requires org.mongodb.bson;
 }
 
