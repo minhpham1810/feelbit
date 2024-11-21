@@ -40,7 +40,7 @@ public class JournalEntry {
 
 
     private LocalDateTime entryDate;
-    
+
 
 
     public JsonObject getContent() {
