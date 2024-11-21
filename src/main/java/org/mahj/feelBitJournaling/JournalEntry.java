@@ -18,52 +18,65 @@
  */
 package org.mahj.feelBitJournaling;
 
+
 import com.google.gson.JsonObject;
 import java.util.Scanner;
 import java.time.LocalDateTime;
+
 
 /**
  * The class representing user's entry
  */
 public class JournalEntry {
 
+
     /**
      * Initialize an empty {@link JsonObject} to store user entry
      */
     private JsonObject content;
 
+
     private int entryId;
+
 
     private LocalDateTime entryDate;
 
+
     private Emoji emoji;
+
 
     public JsonObject getContent() {
         return content;
     }
 
+
     public int getEntryId() {
         return entryId;
     }
+
 
     public LocalDateTime getEntryDate() {
         return entryDate;
     }
 
+
     public Emoji getEmoji() {
         return emoji;
     }
+
 
     /**
      * Constructor for journal entry
      */
     public JournalEntry() {
 
+
         this.content = null;
         this.entryId = 0;
         this.entryDate = LocalDateTime.now();
         this.emoji = null;
     }
+
 
     /**
      * Prompt user to input their journal entry
@@ -78,8 +91,10 @@ public class JournalEntry {
         JsonObject contentJson = new JsonObject();
         contentJson.add("parts", journalEntry);
 
+
         JsonObject requestJson = new JsonObject();
         requestJson.add("contents", contentJson);
+
 
         this.content = requestJson;
     }
