@@ -40,9 +40,7 @@ public class JournalEntry {
 
 
     private LocalDateTime entryDate;
-
-
-    private Emoji emoji;
+    
 
 
     public JsonObject getContent() {
@@ -60,10 +58,6 @@ public class JournalEntry {
     }
 
 
-    public Emoji getEmoji() {
-        return emoji;
-    }
-
 
     /**
      * Constructor for journal entry
@@ -74,7 +68,6 @@ public class JournalEntry {
         this.content = null;
         this.entryId = 0;
         this.entryDate = LocalDateTime.now();
-        this.emoji = null;
     }
 
 
