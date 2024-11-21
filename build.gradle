@@ -45,11 +45,22 @@ dependencies {
     testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
 
-    implementation 'org.postgresql:postgresql:42.7.4' // Ensure the version matches your PostgreSQL version
+//    implementation 'org.postgresql:postgresql:42.7.4' // Ensure the version matches your PostgreSQL version
 
     implementation platform('com.google.cloud:libraries-bom:26.43.0')
     implementation 'com.google.code.gson:gson:2.8.9'
 
+    // Core MongoDB driver
+    implementation 'org.mongodb:mongodb-driver-sync:5.2.0'
+
+    // SLF4J
+    implementation 'org.slf4j:slf4j-api:2.0.16'
+
+    // Simple logger
+//    implementation 'org.slf4j:slf4j-simple:3.0.9'
+
+    implementation 'org.slf4j:slf4j-api:2.0.16'
+    implementation 'org.slf4j:slf4j-simple:2.0.16'
 
 }
 

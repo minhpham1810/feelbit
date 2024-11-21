@@ -28,6 +28,7 @@ import java.sql.SQLException;
  */
 public class DBConnection {
     private static final String URL = "jdbc:postgresql://localhost:5432/login_info?currentSchema=public";
+    private static final String URL2 = "jdbc:postgresql://localhost:5433/login_info?currentSchema=public";
     private static final String USERNAME = "postgres";
     private static final String PASSWORD = "juma12";
 
