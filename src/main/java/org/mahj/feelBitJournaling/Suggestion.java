@@ -18,6 +18,7 @@
  */
 package org.mahj.feelBitJournaling;
 
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -27,22 +28,30 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+
 
 /**
  * The class that generates text in response of user's journal entry using Google Gemini API
  */
 public class Suggestion {
 
-    /** Our API key */
+
+    /**
+     * Our API key
+     */
     private static final String API_KEY = "AIzaSyDLay1OVMSqQD1wWsk70QpmnWOmj4otwGc";
 
-    /** The link used to call the API */
 
+    /**
+     * The link used to call the API
+     */
     private static final String ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1" +
             ".5-flash-latest:generateContent?key=" + API_KEY;
+
 
     public static void main(String[] args) {
         System.out.println("Welcome to FeelBit!");
@@ -51,7 +60,10 @@ public class Suggestion {
         System.out.println("Processing your entry...");
 
 
+
+
         String generatedText = parseGeneratedText(response);
+
 
         System.out.println("Response: " + generatedText);
     }
@@ -62,6 +74,7 @@ public class Suggestion {
     private static String getApiResponse() {
         try {
             HttpURLConnection conn = loadJournalEntry();
+
 
             try (BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
                 StringBuilder response = new StringBuilder();
@@ -77,8 +90,9 @@ public class Suggestion {
         }
     }
 
+
     /**
-     * Send an HTTP request with user entry to the API
+     * Send a HTTP request with user entry to the API
      * @return The {@link HttpURLConnection} awaiting response
      * @throws IOException when connection fails
      */
@@ -90,8 +104,10 @@ public class Suggestion {
         conn.setRequestProperty("Accept", "application/json");
         conn.setDoOutput(true);
 
+
         JournalEntry requestJson = new JournalEntry();
         requestJson.getUserPrompt();
+
 
         try (OutputStream os = conn.getOutputStream()) {
             byte[] input = requestJson.getContent().toString().getBytes(StandardCharsets.UTF_8);
@@ -99,6 +115,7 @@ public class Suggestion {
         }
         return conn;
     }
+
 
     /**
      * Helper function to generate user friendly text
