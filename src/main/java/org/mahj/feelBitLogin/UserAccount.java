@@ -89,12 +89,12 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import org.bson.Document;
 
-public class MongoLogin {
+public class UserAccount {
     private int loginAttempts = 3;
 
     private final MongoCollection<Document> userCollection;
 
-    public MongoLogin() {
+    public UserAccount() {
         this.userCollection = MongoDBConnect.getDatabase().getCollection("users");
     }
 
