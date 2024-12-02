@@ -18,33 +18,27 @@
  */
 package org.mahj.feelBitJournaling;
 
-
 import java.io.BufferedReader;
-import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.util.Scanner;
-
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-
+import org.mahj.feelBitMoodTracking.MoodEntry;
+import org.mahj.feelBitMoodTracking.Trigger;
 
 /**
  * The class that generates text in response of user's journal entry using Google Gemini API
  */
 public class Suggestion {
 
-
     /**
      * Our API key
      */
     private static final String API_KEY = "AIzaSyDLay1OVMSqQD1wWsk70QpmnWOmj4otwGc";
-
 
     /**
      * The link used to call the API
@@ -53,27 +47,55 @@ public class Suggestion {
             ".5-flash-latest:generateContent?key=" + API_KEY;
 
 
-    public static void main(String[] args) {
-        System.out.println("Welcome to FeelBit!");
-        System.out.print("Tell me how you are feeling today:");
-        String response = getApiResponse();
-        System.out.println("Processing your entry...");
+    private String content;
 
 
-
-
-        String generatedText = parseGeneratedText(response);
-
-
-        System.out.println("Response: " + generatedText);
+    public Suggestion() {
+        this.content = "";
     }
-    /**
-     * Returns the AI's response to user's journal entry
-     * @return the {@link String} representing AI's response
-     */
-    private static String getApiResponse() {
+
+
+    private void generateSuggestion(JournalEntry journalEntry, Trigger trigger, MoodEntry moodEntry) {
         try {
-            HttpURLConnection conn = loadJournalEntry();
+            URL url = new URL(ENDPOINT);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json; utf-8");
+            conn.setRequestProperty("Accept", "application/json");
+            conn.setDoOutput(true);
+
+
+            JsonObject promptJson = new JsonObject();
+            promptJson.addProperty("text",
+                    "You are an API used by a mood tracking app. The user is prompted to input the following " +
+                            "categories: \n" +
+                            "- Emoji: describing the overall mood (i.e. sad, happy, confused, grateful, etc.) \n" +
+                            "- Trigger: what caused that emoji (i.e. school, work, social, personal, love, etc.). There can be a " +
+                            "customized trigger from the user.\n" +
+                            "- Journal: user writes about their mood (likely a few sentences describing their daily " +
+                            "experience in detail). This can be optional because we do not force the user to do this part. \n" +
+                            "Generate a bulleted list of suggestions on how to make the user's day better using the given " +
+                            "components. This list should be summarized so that it fits into the format of a smartphone " +
+                            "screen. Here are the inputs: \n" +
+                            "- Emoji: " + moodEntry.toString() + "\n" +
+                            "- Trigger: " + trigger.toString() + "\n" +
+                            "- Journal: " + journalEntry.toString()
+            );
+
+
+            JsonObject contentJson = new JsonObject();
+            contentJson.add("parts", promptJson);
+
+
+            JsonObject requestJson = new JsonObject();
+            requestJson.add("contents", contentJson);
+
+
+            System.out.println(requestJson);
+            try (OutputStream os = conn.getOutputStream()) {
+                byte[] input = requestJson.toString().getBytes(StandardCharsets.UTF_8);
+                os.write(input, 0, input.length);
+            }
 
 
             try (BufferedReader br = new BufferedReader(new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
@@ -82,46 +104,14 @@ public class Suggestion {
                 while ((responseLine = br.readLine()) != null) {
                     response.append(responseLine.trim());
                 }
-                return response.toString();
+                this.content = parseGeneratedText(response.toString());
             }
         } catch (Exception e) {
             e.printStackTrace();
-            return "There was an error processing your entry. Please try again later.";
         }
     }
 
 
-    /**
-     * Send a HTTP request with user entry to the API
-     * @return The {@link HttpURLConnection} awaiting response
-     * @throws IOException when connection fails
-     */
-    private static HttpURLConnection loadJournalEntry() throws IOException {
-        URL url = new URL(ENDPOINT);
-        HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-        conn.setRequestMethod("POST");
-        conn.setRequestProperty("Content-Type", "application/json; utf-8");
-        conn.setRequestProperty("Accept", "application/json");
-        conn.setDoOutput(true);
-
-
-        JournalEntry requestJson = new JournalEntry();
-        requestJson.getUserPrompt();
-
-
-        try (OutputStream os = conn.getOutputStream()) {
-            byte[] input = requestJson.getContent().toString().getBytes(StandardCharsets.UTF_8);
-            os.write(input, 0, input.length);
-        }
-        return conn;
-    }
-
-
-    /**
-     * Helper function to generate user friendly text
-     * @param jsonResponse AI's response under the form of {@link JsonObject}
-     * @return the parsed generated text
-     */
     private static String parseGeneratedText(String jsonResponse) {
         JsonObject jsonObject = JsonParser.parseString(jsonResponse).getAsJsonObject();
         JsonArray candidates = jsonObject.getAsJsonArray("candidates");
@@ -136,3 +126,4 @@ public class Suggestion {
         return "No response text available.";
     }
 }
+
