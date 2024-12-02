@@ -63,7 +63,8 @@ import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 
 public class MongoDBConnect {
-    private static final String CONNECTION_URI = "mongodb+srv://jnn004:juma12@cluster0.3pcc4.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+    private static final String CONNECTION_URI = "mongodb+srv://jnn004:juma12@cluster0.3pcc4.mongodb.net" +
+            "/?retryWrites=true&w=majority&appName=Cluster0";
     private static final String DATABASE_NAME = "userDB"; // Database name
 
     private static MongoClient mongoClient;
