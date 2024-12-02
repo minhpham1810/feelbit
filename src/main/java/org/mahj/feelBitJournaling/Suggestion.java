@@ -29,6 +29,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import org.mahj.feelBitMoodTracking.MoodEntry;
 import org.mahj.feelBitMoodTracking.Trigger;
+import org.mahj.feelBitMoodTracking.TriggerEntry;
 
 /**
  * The class that generates text in response of user's journal entry using Google Gemini API
@@ -55,7 +56,7 @@ public class Suggestion {
     }
 
 
-    private void generateSuggestion(JournalEntry journalEntry, Trigger trigger, MoodEntry moodEntry) {
+    public void generateSuggestion(JournalEntry journalEntry, TriggerEntry trigger, MoodEntry moodEntry) {
         try {
             URL url = new URL(ENDPOINT);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -124,6 +125,10 @@ public class Suggestion {
             }
         }
         return "No response text available.";
+    }
+
+    public String toString() {
+        return this.content;
     }
 }
 
