@@ -18,59 +18,102 @@
  */
 package org.mahj.feelBitMoodTracking;
 
-import java.util.Date;
+import org.mahj.feelBitJournaling.JournalEntry;
 
+import java.time.LocalDateTime;
+import java.util.Scanner;
+
+/**
+ * Class representing a mood entry in the system.
+ * Contains information about the mood, the selected emoji, the trigger event, and an optional journal entry.
+ */
 public class MoodEntry {
-    private Date date;          // Date of the mood entry
-    private String time;        // Time of the mood entry
-    private Emoji moodEmoji;    // Emoji representing the mood
-    private String notes;       // User's notes about the mood
-    private Trigger trigger;    // The trigger or event that caused the mood
+    private int id;
+    private Emoji emoji;
+    private TriggerEntry trigger;
+    private JournalEntry journalEntry;
 
-    // Constructor to initialize MoodEntry
-    public MoodEntry(Emoji moodEmoji, Trigger trigger, String notes) {
-        this.date = new Date();  // Current date
-        this.time = java.time.LocalTime.now().toString();  // Current time
-        this.moodEmoji = moodEmoji;
+    /**
+     * Constructor to create a MoodEntry.
+     *
+     * @param id            the unique identifier for the mood entry
+     * @param emoji         the emoji representing the mood
+     * @param trigger       the trigger event that caused the mood
+     * @param journalEntry  the journal entry associated with the mood (optional)
+     */
+    public MoodEntry(int id, Emoji emoji, TriggerEntry trigger, JournalEntry journalEntry) {
+        this.id = id;
+        this.emoji = emoji;
         this.trigger = trigger;
-        this.notes = notes;
+        this.journalEntry = journalEntry;
     }
 
-    // Getters and Setters
-    public Date getDate() {
-        return date;
+    /**
+     * Main method to interact with the user and record a mood entry.
+     * The user selects an emoji, a trigger, and optionally provides a journal entry.
+     *
+     * @param args command-line arguments (not used)
+     */
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        LocalDateTime currentDateTime = LocalDateTime.now();
+
+        // Select Emoji
+        Emoji selectedEmoji = selectEmoji(scanner);
+
+        // Select Trigger (delegating the task to TriggerEntry class)
+        TriggerEntry trigger = TriggerEntry.selectTrigger(scanner, currentDateTime);
+
+        // Journal Entry (delegating the task to JournalEntry class)
+        JournalEntry journalEntry = JournalEntry.manageJournalEntry(scanner, currentDateTime);
+
+        // Create MoodEntry
+        MoodEntry moodEntry = new MoodEntry(1, selectedEmoji, trigger, journalEntry);
+        System.out.println("\nMood Entry Recorded:");
+        System.out.println(moodEntry);
     }
 
-    public String getTime() {
-        return time;
+    /**
+     * Method to prompt the user to select an emoji that represents their mood.
+     *
+     * @param scanner the scanner object to read user input
+     * @return the selected emoji
+     */
+    private static Emoji selectEmoji(Scanner scanner) {
+        Emoji[] emojis = Emoji.values();
+        Emoji selectedEmoji = null;
+        boolean isEmojiSelected = false;
+
+        while (!isEmojiSelected) {
+            System.out.println("How are you feeling today? Choose an emoji:");
+            for (int i = 0; i < emojis.length; i++) {
+                System.out.println((i + 1) + ". " + emojis[i] + " " + emojis[i].getSymbol());
+            }
+            System.out.print("Enter your choice (1-" + emojis.length + "): ");
+            int emojiChoice = scanner.nextInt();
+            scanner.nextLine(); // Consume newline
+            selectedEmoji = emojis[emojiChoice - 1];
+            System.out.println("You selected: " + selectedEmoji.getSymbol() + " (" + selectedEmoji + ")");
+
+            System.out.print("Would you like to change the emoji? (yes/no): ");
+            String changeEmoji = scanner.nextLine();
+            if (changeEmoji.equalsIgnoreCase("no")) {
+                isEmojiSelected = true;
+            }
+        }
+        return selectedEmoji;
     }
 
-    public Emoji getMoodEmoji() {
-        return moodEmoji;
-    }
-
-    public void setMoodEmoji(Emoji moodEmoji) {
-        this.moodEmoji = moodEmoji;
-    }
-
-    public String getNotes() {
-        return notes;
-    }
-
-    public void setNotes(String notes) {
-        this.notes = notes;
-    }
-
-    public Trigger getTrigger() {
-        return trigger;
-    }
-
-    public void setTrigger(Trigger trigger) {
-        this.trigger = trigger;
-    }
-
+    /**
+     * Returns a string representation of the MoodEntry object.
+     *
+     * @return a string describing the MoodEntry
+     */
     @Override
     public String toString() {
-        return "Date: " + date + ", Time: " + time + ", Mood: " + moodEmoji.getSymbol() + ", Trigger: " + trigger.getName() + ", Notes: " + notes;
+        return "MoodEntry [id=" + id + ", emoji=" + emoji.getSymbol() + " (" + emoji + ")" +
+                ", trigger=" + trigger +
+                ", journalEntry=" + (journalEntry != null ? journalEntry : "No journal entry") + "]";
     }
 }
+

@@ -17,78 +17,70 @@
  * ****************************************
  */
 package org.mahj.feelBitJournaling;
-
-
-import com.google.gson.JsonObject;
-import java.util.Scanner;
 import java.time.LocalDateTime;
-
+import java.util.Scanner;
 
 /**
- * The class representing user's entry
+ * Class representing a journal entry.
+ * This class manages creating, viewing, and deleting journal entries.
  */
 public class JournalEntry {
-
-
-    /**
-     * Initialize an empty {@link JsonObject} to store user entry
-     */
-    private JsonObject content;
-
-
     private int entryId;
-
-
-    private LocalDateTime entryDate;
-
-
-
-    public JsonObject getContent() {
-        return content;
-    }
-
-
-    public int getEntryId() {
-        return entryId;
-    }
-
-
-    public LocalDateTime getEntryDate() {
-        return entryDate;
-    }
-
-
+    private String content;
+    private LocalDateTime dateTime;
 
     /**
-     * Constructor for journal entry
+     * Constructor to create a JournalEntry.
+     *
+     * @param entryId the unique identifier for the journal entry
+     * @param content the content of the journal entry
+     * @param dateTime the date and time the journal entry was made
      */
-    public JournalEntry() {
-
-
-        this.content = null;
-        this.entryId = 0;
-        this.entryDate = LocalDateTime.now();
+    public JournalEntry(int entryId, String content, LocalDateTime dateTime) {
+        this.entryId = entryId;
+        this.content = content;
+        this.dateTime = dateTime;
     }
 
+    /**
+     * Static method to manage journal entries (create, view, or delete).
+     * Prompts the user to choose an action and performs the corresponding operation.
+     *
+     * @param scanner the scanner object to read user input
+     * @param currentDateTime the current date and time of the journal entry
+     * @return the journal entry created or updated, or null if no entry was created
+     */
+    public static JournalEntry manageJournalEntry(Scanner scanner, LocalDateTime currentDateTime) {
+        JournalEntry journalEntry = null;
+
+        System.out.println("\nWould you like to create a journal entry, view, or delete? (create/view/delete): ");
+        String action = scanner.nextLine();
+
+        switch (action.toLowerCase()) {
+            case "create":
+                System.out.println("Write your journal entry below:");
+                String content = scanner.nextLine();
+                journalEntry = new JournalEntry(1, content, currentDateTime);
+                break;
+            case "view":
+                System.out.println("Journal entry content: (No content available, create one first)");
+                break;
+            case "delete":
+                System.out.println("Journal entry deleted.");
+                break;
+            default:
+                System.out.println("Invalid option.");
+        }
+        return journalEntry;
+    }
 
     /**
-     * Prompt user to input their journal entry
+     * Returns a string representation of the JournalEntry object.
+     *
+     * @return a string describing the JournalEntry
      */
-    public void getUserPrompt() {
-        Scanner scnr = new Scanner(System.in);
-        JsonObject journalEntry = new JsonObject();
-        String userInput = scnr.nextLine();
-        journalEntry.addProperty("text",
-                "On a happiness scale of 1 to 10, respond to this journal entry: \"" + userInput +
-                        "\"");
-        JsonObject contentJson = new JsonObject();
-        contentJson.add("parts", journalEntry);
-
-
-        JsonObject requestJson = new JsonObject();
-        requestJson.add("contents", contentJson);
-
-
-        this.content = requestJson;
+    @Override
+    public String toString() {
+        return "JournalEntry [entryId=" + entryId + ", content=" + content + ", dateTime=" + dateTime + "]";
     }
 }

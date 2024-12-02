@@ -27,7 +27,6 @@ public enum Emoji {
     GRATEFUL("🙏");
 
     private final String symbol;
-
     // Constructor to associate an emoji symbol with each mood
     Emoji(String symbol) {
         this.symbol = symbol;
