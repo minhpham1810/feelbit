@@ -68,17 +68,12 @@ public class Main {
             return;
         }
 
-        System.out.print("Enter username: ");
-        String username = scanner.nextLine();
-        System.out.print("Enter password: ");
-        String password = scanner.nextLine();
-
         switch (choice) {
             case 1:
-                loginService.createAccount(username, password);
+                loginService.createAccount();
                 break;
             case 2:
-                loginService.login(username, password);
+                loginService.login();
                 break;
             default:
                 System.out.println("Invalid choice. Try again.");

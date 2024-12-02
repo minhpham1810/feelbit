@@ -89,8 +89,13 @@ import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import org.bson.Document;
 
+import java.util.Scanner;
+
 public class UserAccount {
     private int loginAttempts = 3;
+
+    /** Scanner object */
+    private Scanner scnr = new Scanner(System.in);
 
     private final MongoCollection<Document> userCollection;
 
@@ -99,7 +104,13 @@ public class UserAccount {
     }
 
     // Method to create a new user account
-    public boolean createAccount(String username, String password) {
+    public boolean createAccount() {
+        System.out.print("Enter your username: ");
+        String username = scnr.nextLine();
+
+        System.out.print("Enter your password: ");
+        String password = scnr.nextLine();
+
         if (userExists(username)) {
             System.out.println("Account creation failed: Username already exists.");
             return false;
@@ -114,17 +125,22 @@ public class UserAccount {
     }
 
     // Method to log in a user
-    public boolean login(String username, String password) {
-        Document user = userCollection.find(Filters.eq("username", username)).first();
-
+    public boolean login() {
         while(loginAttempts > 0) {
+            System.out.print("Enter your username: ");
+            String username = scnr.nextLine();
+
+            System.out.print("Enter your password: ");
+            String password = scnr.nextLine();
+
+            Document user = userCollection.find(Filters.eq("username", username)).first();
             if (user != null && user.getString("password").equals(password)) {
                 System.out.println("Login successful!");
                 return true;
             }
             else {
                 loginAttempts--;
-                System.out.println("Login failed: Invalid username or password.");
+                System.out.println("Login failed: Incorrect username or password.");
                 if (loginAttempts > 0) {
                     System.out.println("You have " + loginAttempts + " login attempt(s) left.");
                 }
@@ -141,5 +157,6 @@ public class UserAccount {
     private boolean userExists(String username) {
         return userCollection.find(Filters.eq("username", username)).first() != null;
     }
+
 }
 
