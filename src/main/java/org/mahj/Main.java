@@ -47,6 +47,7 @@
 package org.mahj;
 
 import org.mahj.feelBitLogin.*;
+import org.mahj.feelBitMoodTracking.MoodEntry;
 
 import java.util.Scanner;
 
