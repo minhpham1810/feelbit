@@ -102,7 +102,7 @@ public class UserAccount {
             Document user = userCollection.find(Filters.eq("username", username)).first();
             if (user != null && user.getString("password").equals(password)) {
                 System.out.println("Login successful!");
-                // After successful login, ask the user if they want to make a mood entry
+                // After a successful login, ask the user if they want to make a mood entry
                 System.out.print("Would you like to record a mood entry? (yes/no): ");
                 String choice = scnr.nextLine();
 
