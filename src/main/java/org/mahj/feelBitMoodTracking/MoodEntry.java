@@ -19,6 +19,7 @@
 package org.mahj.feelBitMoodTracking;
 
 import org.mahj.feelBitJournaling.JournalEntry;
+import org.mahj.feelBitJournaling.Suggestion;
 
 import java.time.LocalDateTime;
 import java.util.Scanner;
@@ -72,6 +73,9 @@ public class MoodEntry {
 
         System.out.println("\nMood Entry Recorded:");
         System.out.println(moodEntry);
+        Suggestion suggestion = new Suggestion();
+        suggestion.generateSuggestion(journalEntry, trigger, moodEntry);
+        System.out.println(suggestion);
     }
 
     /**

@@ -24,6 +24,7 @@ package org.mahj.feelBitLogin;
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import org.bson.Document;
+import org.mahj.feelBitMoodTracking.MoodEntry;
 
 import java.util.Scanner;
 
@@ -101,6 +102,16 @@ public class UserAccount {
             Document user = userCollection.find(Filters.eq("username", username)).first();
             if (user != null && user.getString("password").equals(password)) {
                 System.out.println("Login successful!");
+                // After a successful login, ask the user if they want to make a mood entry
+                System.out.print("Would you like to record a mood entry? (yes/no): ");
+                String choice = scnr.nextLine();
+
+                if (choice.equalsIgnoreCase("yes")) {
+                    // Call the MoodEntry main method or any method that handles the mood entry
+                    MoodEntry.main(new String[]{});  // Call the MoodEntry class
+                } else {
+                    System.out.println("Goodbye!");
+                }
                 return true;
             } else {
                 loginAttempts--;
