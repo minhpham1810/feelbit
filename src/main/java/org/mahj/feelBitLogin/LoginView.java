@@ -12,7 +12,7 @@ public class LoginView extends Application {
 
     @Override
     public void start(Stage primaryStage) {
-        LoginController controller = new LoginController();
+        LoginControl controller = new LoginControl();
 
         Label usernameLabel = new Label("Username:");
         TextField usernameField = new TextField();

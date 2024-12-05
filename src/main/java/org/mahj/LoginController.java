@@ -27,7 +27,7 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 
-public class FeelBitController {
+public class LoginController {
 
     @FXML
     private ResourceBundle resources;
@@ -37,9 +37,6 @@ public class FeelBitController {
 
     @FXML
     private Hyperlink createNewAccount;
-
-    @FXML
-    private Hyperlink forgotPassword;
 
     @FXML
     private Button loginBtn;
@@ -56,7 +53,6 @@ public class FeelBitController {
     @FXML
     void initialize() {
         assert createNewAccount != null : "fx:id=\"createNewAccount\" was not injected: check your FXML file 'Login.fxml'.";
-        assert forgotPassword != null : "fx:id=\"forgotPassword\" was not injected: check your FXML file 'Login.fxml'.";
         assert loginBtn != null : "fx:id=\"loginBtn\" was not injected: check your FXML file 'Login.fxml'.";
         assert logo != null : "fx:id=\"logo\" was not injected: check your FXML file 'Login.fxml'.";
         assert passwordInput != null : "fx:id=\"passwordInput\" was not injected: check your FXML file 'Login.fxml'.";
@@ -65,3 +61,4 @@ public class FeelBitController {
     }
 
 }
+
