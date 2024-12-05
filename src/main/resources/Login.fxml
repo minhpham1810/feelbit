@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 
 
-<AnchorPane prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.mahj.FeelBitController">
+<AnchorPane prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.mahj.LoginController">
    <children>
       <PasswordField fx:id="passwordInput" layoutX="37.0" layoutY="273.0" prefHeight="26.0" prefWidth="262.0" promptText="Password" />
       <TextField fx:id="usernameInput" layoutX="37.0" layoutY="235.0" prefHeight="26.0" prefWidth="262.0" promptText="Username" />

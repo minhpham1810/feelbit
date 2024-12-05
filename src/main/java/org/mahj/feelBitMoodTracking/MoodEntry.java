@@ -70,6 +70,7 @@ public class MoodEntry {
 
         // Create MoodEntry
         MoodEntry moodEntry = new MoodEntry(1, selectedEmoji, trigger, journalEntry);
+
         System.out.println("\nMood Entry Recorded:");
         System.out.println(moodEntry);
         Suggestion suggestion = new Suggestion();
