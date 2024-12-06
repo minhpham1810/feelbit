@@ -1,14 +1,13 @@
 package org.mahj.feelBitLogin;
 
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 
-public class LoginController {
+public class LoginControl {
     private final UserAccount userAccount;
 
-    public LoginController() {
+    public LoginControl() {
         userAccount = new UserAccount();
     }
 
