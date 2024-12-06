@@ -7,7 +7,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: ebfffd;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="MainInterface">
    <children>
       <Button fx:id="ViewJournalEntryButton" layoutX="51.0" layoutY="448.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="234.0" style="-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;" text="View Your Journal Entries">
@@ -22,12 +21,12 @@
       </Button>
       <ImageView fx:id="FeelBitLogo" fitHeight="220.0" fitWidth="224.0" layoutX="51.0" layoutY="-21.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../Downloads/Calmer%20Colors.png" />
+            <Image url="@../../assets/logos/Calmer%20Colors.png" />
          </image>
       </ImageView>
       <ImageView fx:id="WelcomeBanner" fitHeight="199.0" fitWidth="251.0" layoutX="49.0" layoutY="166.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../../../Downloads/Main%20Int%20Icon%20-%20FeelBit.jpg" />
+            <Image url="@../../assets/logos/Main%20Int%20Icon%20-%20FeelBit.jpg" />
          </image>
       </ImageView>
       <Button fx:id="ViewStatGraphButton" layoutX="51.0" layoutY="505.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="234.0" style="-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;" text="View Mood Graphs " textFill="WHITE">
