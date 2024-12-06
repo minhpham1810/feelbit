@@ -16,7 +16,7 @@
  *
  * ****************************************
  */
-package org.mahj.feelBitJournaling;
+package org.mahj.feelBitMoodTracking;
 
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -27,9 +27,6 @@ import java.nio.charset.StandardCharsets;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
-import org.mahj.feelBitMoodTracking.MoodEntry;
-import org.mahj.feelBitMoodTracking.Trigger;
-import org.mahj.feelBitMoodTracking.TriggerEntry;
 
 /**
  * The class that generates text in response of user's journal entry using Google Gemini API
