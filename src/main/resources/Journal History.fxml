@@ -4,10 +4,10 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: ebfffd;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.mahj.JournalHistoryController">
+<AnchorPane prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: ebfffd;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="JournalHistory">
    <children>
       <Label alignment="CENTER" prefHeight="48.0" prefWidth="335.0" style="-fx-background-color: #93E1D8;" text="Journal History" />
-      <Label fx:id="description" alignment="CENTER" layoutX="23.0" layoutY="63.0" prefHeight="40.0" prefWidth="290.0" style="-fx-border-color: #93E1D8;" text="See a summary of all your mood entries!" />
+      <Label fx:id="description" alignment="CENTER" layoutX="23.0" layoutY="63.0" prefHeight="40.0" prefWidth="290.0" style="-fx-border-color: #93E1D8;" text="Your journal entries:" />
       <ComboBox fx:id="journalComboBox" layoutX="61.0" layoutY="124.0" prefHeight="26.0" prefWidth="215.0" promptText="Select a Journal Entry" style="-fx-background-color: #93E1D8;" />
    </children>
 </AnchorPane>

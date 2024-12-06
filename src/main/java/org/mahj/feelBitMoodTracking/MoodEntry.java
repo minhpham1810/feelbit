@@ -29,6 +29,8 @@ import java.util.Scanner;
  * Contains information about the mood, the selected emoji, the trigger event, and an optional journal entry.
  */
 public class MoodEntry {
+
+    private static int idCounter = 1; // Static counter to generate unique IDs
     private int id;
     private Emoji emoji;
     private TriggerEntry trigger;
@@ -37,16 +39,16 @@ public class MoodEntry {
     /**
      * Constructor to create a MoodEntry.
      *
-     * @param id            the unique identifier for the mood entry
-     * @param emoji         the emoji representing the mood
-     * @param trigger       the trigger event that caused the mood
-     * @param journalEntry  the journal entry associated with the mood (optional)
+     * @param emoji        the emoji representing the mood
+     * @param trigger      the trigger event that caused the mood
+     * @param journalEntry the journal entry associated with the mood (optional)
      */
-    public MoodEntry(int id, Emoji emoji, TriggerEntry trigger, JournalEntry journalEntry) {
-        this.id = id;
+    public MoodEntry(Emoji emoji, TriggerEntry trigger, JournalEntry journalEntry) {
+        this.id = idCounter++; // Assign a unique ID and increment the counter
         this.emoji = emoji;
         this.trigger = trigger;
         this.journalEntry = journalEntry;
+
     }
 
     /**
@@ -69,7 +71,7 @@ public class MoodEntry {
         JournalEntry journalEntry = JournalEntry.manageJournalEntry(scanner, currentDateTime);
 
         // Create MoodEntry
-        MoodEntry moodEntry = new MoodEntry(1, selectedEmoji, trigger, journalEntry);
+        MoodEntry moodEntry = new MoodEntry(selectedEmoji, trigger, journalEntry);
 
         System.out.println("\nMood Entry Recorded:");
         System.out.println(moodEntry);
@@ -120,6 +122,4 @@ public class MoodEntry {
                 ", trigger=" + trigger +
                 ", journalEntry=" + (journalEntry != null ? journalEntry : "No journal entry") + "]";
     }
-
 }
-
