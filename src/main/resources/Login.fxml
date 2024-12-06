@@ -8,18 +8,16 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 
-
-<AnchorPane prefHeight="600.0" prefWidth="335.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.mahj.LoginController">
+<AnchorPane prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: #77AF9C;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.mahj.LoginController">
    <children>
       <PasswordField fx:id="passwordInput" layoutX="37.0" layoutY="273.0" prefHeight="26.0" prefWidth="262.0" promptText="Password" />
       <TextField fx:id="usernameInput" layoutX="37.0" layoutY="235.0" prefHeight="26.0" prefWidth="262.0" promptText="Username" />
-      <Hyperlink fx:id="forgotPassword" layoutX="117.0" layoutY="358.0" text="Forgot password?" />
-      <ImageView fx:id="logo" fitHeight="100.0" fitWidth="100.0" layoutX="118.0" layoutY="116.0">
+      <ImageView fx:id="logo" fitHeight="100.0" fitWidth="100.0" layoutX="118.0" layoutY="116.0" preserveRatio="true">
          <image>
-            <Image url="@../../assets/logos/logo%20(black).png" />
+            <Image url="@../../assets/logos/Calmer%20Colors.png" />
          </image>
       </ImageView>
-      <Button fx:id="loginBtn" layoutX="37.0" layoutY="315.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="262.0" text="Log in" />
-      <Hyperlink fx:id="createNewAccount" layoutX="112.0" layoutY="544.0" text="Create new account" />
+      <Button fx:id="loginBtn" layoutX="108.0" layoutY="313.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="119.0" style="-fx-background-color: #7F8281;" text="Log in" textFill="#eee7e7" />
+      <Hyperlink fx:id="createNewAccount" layoutX="118.0" layoutY="544.0" style="-fx-background-color: #7F8281;" text="Create account" textFill="#e8d2d2" />
    </children>
 </AnchorPane>
