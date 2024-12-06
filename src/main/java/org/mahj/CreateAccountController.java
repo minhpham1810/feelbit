@@ -22,10 +22,14 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
+import org.mahj.feelBitLogin.UserAccount;
 
 public class CreateAccountController {
 
@@ -47,6 +51,8 @@ public class CreateAccountController {
     @FXML
     private TextField crtAccUsername;
 
+    private final UserAccount userAccount = new UserAccount();
+
 
     @FXML
     void initialize() {
@@ -55,6 +61,39 @@ public class CreateAccountController {
         assert crtAccPassword != null : "fx:id=\"crtAccPassword\" was not injected: check your FXML file 'createAccount.fxml'.";
         assert crtAccUsername != null : "fx:id=\"crtAccUsername\" was not injected: check your FXML file 'createAccount.fxml'.";
 
+        createAccountBtn.setOnAction(event -> handleCreateAccount());
+
     }
+
+    private void handleCreateAccount() {
+        String username = crtAccUsername.getText();
+        String password = crtAccPassword.getText();
+
+        if (username.isEmpty() || password.isEmpty()) {
+            System.out.println("Error: All fields must be filled out.");
+            showError("Error: All fields must be filled out.");
+        }
+
+        if (userAccount.createAccount()){
+            System.out.println("Account created successfully.");
+//            goToHomeScreen();
+        }
+    }
+
+    private void showError(String errorMsg){
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Error");
+        alert.setHeaderText("Account Creation Error");
+        alert.setContentText(errorMsg);
+        alert.showAndWait();
+    }
+
+//    private void goToHomeScreen() {
+//        try {
+//            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/HomeScreen.fxml"));
+//            Stage stage = (Stage) createAccountBtn.getScene().getWindow();
+//            stage.setScene(new Scene(loader.load()));
+//        } catch (IO
+//    }
 
 }
