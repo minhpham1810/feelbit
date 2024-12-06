@@ -120,5 +120,6 @@ public class MoodEntry {
                 ", trigger=" + trigger +
                 ", journalEntry=" + (journalEntry != null ? journalEntry : "No journal entry") + "]";
     }
+
 }
 
