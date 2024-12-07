@@ -45,6 +45,9 @@ public class MainInterfaceController {
     private Button ViewJournalEntryButton;
 
     @FXML
+    private Button Logout;
+
+    @FXML
     private Button ViewStatGraphButton;
 
     @FXML
@@ -58,6 +61,7 @@ public class MainInterfaceController {
         assert FeelBitLogo != null : "fx:id=\"FeelBitLogo\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert LogMoodButton != null : "fx:id=\"LogMoodButton\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert ViewJournalEntryButton != null : "fx:id=\"ViewJournalEntryButton\" was not injected: check your FXML file 'MainInterface.fxml'.";
+        assert Logout != null : "fx:id=\"Logout\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert ViewStatGraphButton != null : "fx:id=\"ViewStatGraphButton\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert WelcomeBanner != null : "fx:id=\"WelcomeBanner\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'MainInterface.fxml'.";
