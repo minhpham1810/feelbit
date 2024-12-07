@@ -7,38 +7,30 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="displayPane" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: ebfffd;"
-            xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="org.mahj.MainInterfaceController">
-   <Button fx:id="ViewJournalEntryButton" layoutX="51.0" layoutY="448.0" mnemonicParsing="false" prefHeight="31.0"
-           prefWidth="234.0" style="-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;"
-           text="View Your Journal Entries" AnchorPane.leftAnchor="51.2" AnchorPane.rightAnchor="49.599999999999994">
+<AnchorPane fx:id="displayPane" prefHeight="600.0" prefWidth="335.0" style="-fx-background-color: ebfffd;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.mahj.MainInterfaceController">
+   <Button fx:id="ViewJournalEntryButton" layoutX="51.0" layoutY="448.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="234.0" style="-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;" text="View Your Journal Entries" AnchorPane.leftAnchor="51.2" AnchorPane.rightAnchor="49.599999999999994">
       <opaqueInsets>
-         <Insets/>
+         <Insets />
       </opaqueInsets>
    </Button>
-   <Button fx:id="LogMoodButton" layoutX="51.0" layoutY="391.0" mnemonicParsing="false" prefHeight="31.0"
-           prefWidth="234.0" style="-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;"
-           text="Log Your Mood " AnchorPane.leftAnchor="51.0" AnchorPane.rightAnchor="49.60000000000005">
+   <Button fx:id="LogMoodButton" layoutX="51.0" layoutY="391.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="234.0" style="-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;" text="Log Your Mood " AnchorPane.leftAnchor="51.0" AnchorPane.rightAnchor="49.60000000000005">
       <font>
-         <Font name="Annai MN Regular" size="23.0"/>
+         <Font name="Annai MN Regular" size="23.0" />
       </font>
    </Button>
-   <ImageView fx:id="FeelBitLogo" fitHeight="220.0" fitWidth="224.0" layoutX="51.0" layoutY="-21.0"
-              pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="48.8"
-              AnchorPane.rightAnchor="66.19999999999999">
-      <Image url="@../../assets/logos/Calmer Colors.png"/>
-   </ImageView>
-   <ImageView fx:id="WelcomeBanner" fitHeight="199.0" fitWidth="251.0" layoutX="49.0" layoutY="166.0"
-              pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="49.0" AnchorPane.rightAnchor="49.0">
-      <Image url="@../../assets/logos/Main Int Icon - FeelBit.jpg"/>
-   </ImageView>
-   <Button fx:id="ViewStatGraphButton" layoutX="51.0" layoutY="505.0" mnemonicParsing="false" prefHeight="31.0"
-           prefWidth="234.0" style="-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;"
-           text="View Mood Graphs " textFill="WHITE" AnchorPane.leftAnchor="51.2"
-           AnchorPane.rightAnchor="49.599999999999994">
+   <Button fx:id="ViewStatGraphButton" layoutX="51.0" layoutY="505.0" mnemonicParsing="false" prefHeight="31.0" prefWidth="234.0" style="-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;" text="View Mood Graphs " textFill="WHITE" AnchorPane.leftAnchor="51.2" AnchorPane.rightAnchor="49.599999999999994">
       <opaqueInsets>
-         <Insets/>
+         <Insets />
       </opaqueInsets>
    </Button>
+   <ImageView fx:id="FeelBitLogo" fitHeight="200.0" fitWidth="200.0" layoutX="66.0">
+      <image>
+         <Image url="@assets/logos/Calmer%20Colors.png" />
+      </image>
+   </ImageView>
+   <ImageView fx:id="WelcomeBanner" fitHeight="167.0" fitWidth="200.0" layoutX="66.0" layoutY="178.0">
+      <image>
+         <Image url="@assets/logos/Main%20Int%20Icon%20-%20FeelBit.jpg" />
+      </image>
+   </ImageView>
 </AnchorPane>
