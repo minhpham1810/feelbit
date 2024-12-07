@@ -37,7 +37,7 @@ test {
 
 // Needs to be 17, ideally, it should match your JDK
 javafx {
-    version = "22.0.1"
+    version = "23.0.1"
     modules = [ 'javafx.controls', 'javafx.fxml' ]
 }
 

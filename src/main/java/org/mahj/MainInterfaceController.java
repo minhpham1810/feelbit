@@ -25,7 +25,6 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.StackPane;
 
 public class MainInterfaceController {
 
@@ -72,7 +71,7 @@ public class MainInterfaceController {
     private void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            StackPane newSection = loader.load();  // Load the section FXML
+            AnchorPane newSection = loader.load();  // Load the section FXML
             displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
         } catch (Exception e) {
             e.printStackTrace();
@@ -84,7 +83,7 @@ public class MainInterfaceController {
             loadSection("/LogEmotion.fxml");
         });
         this.ViewJournalEntryButton.setOnAction(event -> {
-            loadSection("/JournalHistory.fxml");
+            loadSection("/Journal History.fxml");
         });
     }
 

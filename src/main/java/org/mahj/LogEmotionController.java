@@ -24,9 +24,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 
 public class LogEmotionController {
+    @FXML
+    private AnchorPane displayPane;
 
     @FXML
     private ResourceBundle resources;
@@ -62,7 +65,7 @@ public class LogEmotionController {
     private Button submitBtn;
 
     @FXML
-    private ComboBox<?> triggerChoiceBox;
+    private ComboBox<String> triggerChoiceBox;
 
     @FXML
     void initialize() {
@@ -76,8 +79,13 @@ public class LogEmotionController {
         assert sadBtn != null : "fx:id=\"sadBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert submitBtn != null : "fx:id=\"submitBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert triggerChoiceBox != null : "fx:id=\"triggerChoiceBox\" was not injected: check your FXML file 'LogEmotion.fxml'.";
+        assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'LogEmotion.fxml'.";
+
+
+        this.triggerChoiceBox.getItems().addAll("WORK", "SCHOOL","SOCIAL", "LOVE","FAMILY","CUSTOM");
 
     }
+
 
 }
 
