@@ -12,5 +12,7 @@ module csci205_final_project {
     requires org.mongodb.bson;
 
     opens org.mahj.feelBitLogin to javafx.graphics;
+    exports org.mahj;
+    opens org.mahj to javafx.fxml;
 }
 

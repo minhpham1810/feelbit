@@ -108,7 +108,8 @@ public class UserAccount {
 
                 if (choice.equalsIgnoreCase("yes")) {
                     // Call the MoodEntry main method or any method that handles the mood entry
-                    MoodEntry.main(new String[]{});  // Call the MoodEntry class
+                    //MoodEntry.main(new String[]{});  // Call the MoodEntry class
+                    break;
                 } else {
                     System.out.println("Goodbye!");
                 }
