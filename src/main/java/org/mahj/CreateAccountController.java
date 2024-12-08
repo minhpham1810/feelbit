@@ -58,11 +58,11 @@ public class CreateAccountController {
 
     @FXML
     void initialize() {
-        assert createAccLogo != null : "fx:id=\"createAccLogo\" was not injected: check your FXML file 'createAccount.fxml'.";
-        assert createAccountBtn != null : "fx:id=\"createAccountBtn\" was not injected: check your FXML file 'createAccount.fxml'.";
-        assert crtAccPassword != null : "fx:id=\"crtAccPassword\" was not injected: check your FXML file 'createAccount.fxml'.";
-        assert crtAccUsername != null : "fx:id=\"crtAccUsername\" was not injected: check your FXML file 'createAccount.fxml'.";
-        assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'createAccount.fxml'.";
+        assert createAccLogo != null : "fx:id=\"createAccLogo\" was not injected: check your FXML file 'CreateAccount.fxml'.";
+        assert createAccountBtn != null : "fx:id=\"createAccountBtn\" was not injected: check your FXML file 'CreateAccount.fxml'.";
+        assert crtAccPassword != null : "fx:id=\"crtAccPassword\" was not injected: check your FXML file 'CreateAccount.fxml'.";
+        assert crtAccUsername != null : "fx:id=\"crtAccUsername\" was not injected: check your FXML file 'CreateAccount.fxml'.";
+        assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'CreateAccount.fxml'.";
 
 //        createAccountBtn.setOnAction(event -> handleCreateAccount());
         initEventHandlers();
