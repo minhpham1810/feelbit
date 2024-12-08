@@ -71,7 +71,6 @@ public class MainInterfaceController {
 
         LogMoodButton.setOnAction(event -> navigateTo("/LogEmotion.fxml"));
         ViewJournalEntryButton.setOnAction(event -> navigateTo("/JournalHistory.fxml"));
-        ViewStatGraphButton.setOnAction(event -> navigateTo("/MoodGraph.fxml"));
     }
 
     private void navigateTo(String fxmlFile) {

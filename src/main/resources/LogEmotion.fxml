@@ -77,4 +77,5 @@
          </graphic>
       </Button>
    </HBox>
+   <Label alignment="CENTER" layoutX="4.0" layoutY="12.0" prefHeight="30.0" prefWidth="30.0" style="-fx-background-radius: 20px; -fx-background-color: #F5F5DC;" text="↶" />
 </AnchorPane>

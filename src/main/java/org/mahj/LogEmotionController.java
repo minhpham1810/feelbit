@@ -88,30 +88,26 @@ public class LogEmotionController {
         assert submitBtn != null : "fx:id=\"submitBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert triggerChoiceBox != null : "fx:id=\"triggerChoiceBox\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert backButton != null : "fx:id=\"backButton\" was not injected: check your FXML file 'LogEmotion.fxml'.";
+        // assert backButton != null : "fx:id=\"backButton\" was not injected: check your FXML file 'LogEmotion.fxml'.";
 
 
-
-        this.triggerChoiceBox.getItems().addAll("WORK", "SCHOOL","SOCIAL", "LOVE","FAMILY","CUSTOM");
-        backButton.setOnAction(event -> navigateTo("/MainInterface.fxml"));
-        submitBtn.setOnAction(event -> saveEmotionAndNavigate());
-
+        this.triggerChoiceBox.getItems().addAll("WORK", "SCHOOL", "SOCIAL", "LOVE", "FAMILY", "CUSTOM");
     }
-    private void saveEmotionAndNavigate() {
-        // Code to save emotion data
-        navigateTo("/MainInterface.fxml");
-    }
-
-    private void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-
 }
+//    private void saveEmotionAndNavigate() {
+//        // Code to save emotion data
+//        navigateTo("/MainInterface.fxml");
+//    }
+
+//    private void navigateTo(String fxmlFile) {
+//        try {
+//            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
+//            Stage stage = (Stage) displayPane.getScene().getWindow();
+//            stage.setScene(new Scene(root));
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//    }
+
+
 
