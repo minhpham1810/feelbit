@@ -26,6 +26,7 @@ import com.mongodb.client.model.Filters;
 import org.bson.Document;
 import org.mahj.feelBitMoodTracking.MoodEntry;
 
+import java.util.Random;
 import java.util.Scanner;
 
 /**
@@ -34,6 +35,10 @@ import java.util.Scanner;
  * It interacts with a MongoDB collection to store and retrieve user data.
  */
 public class UserAccount {
+    /** Random generator used to generate IDs */
+    private Random random = new Random();
+    /** UserId */
+    private static int userId;
 
     /**
      * Maximum allowed login attempts before the system locks out.
@@ -102,13 +107,17 @@ public class UserAccount {
             Document user = userCollection.find(Filters.eq("username", username)).first();
             if (user != null && user.getString("password").equals(password)) {
                 System.out.println("Login successful!");
+
+                // Generate a random Id;
+                userId = random.nextInt(500) + 1;
+
                 // After a successful login, ask the user if they want to make a mood entry
                 System.out.print("Would you like to record a mood entry? (yes/no): ");
                 String choice = scnr.nextLine();
 
                 if (choice.equalsIgnoreCase("yes")) {
-                    // Call the MoodEntry main method or any method that handles the mood entry
-                    //MoodEntry.main(new String[]{});  // Call the MoodEntry class
+                    // Call recordMoodEntry method
+                    MoodEntry.recordMoodEntry(userId);
                     break;
                 } else {
                     System.out.println("Goodbye!");
@@ -126,6 +135,15 @@ public class UserAccount {
             }
         }
         return false;
+    }
+
+    /**
+     * Method to retrieve the userId
+     *
+     * @return userId
+     */
+    public static int getID(){
+        return userId;
     }
 
     /**

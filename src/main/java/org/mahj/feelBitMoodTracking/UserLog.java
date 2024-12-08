@@ -18,10 +18,21 @@
 */ 
 package org.mahj.feelBitMoodTracking;
 
+
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDateTime;
+import org.mahj.feelBitLogin.UserAccount;
 
-public class UserLog {
+import static org.mahj.feelBitMoodTracking.LogFile.*;
 
+/**
+ * Class representing a user's journal log.
+ * Stores all the required data to be serialized.
+ */
+public class UserLog implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 1L;
     private int logId;
     private LocalDateTime date;
     private MoodEntry moodEntry;
@@ -29,13 +40,30 @@ public class UserLog {
     private TriggerEntry triggerEntry;
     private Suggestion suggestion;
 
-    public UserLog(MoodEntry moodEntry, JournalEntry journalEntry, TriggerEntry triggerEntry, Suggestion suggestion,
-                   int logId) {
+    public UserLog(int logId, MoodEntry moodEntry, JournalEntry journalEntry, TriggerEntry triggerEntry,
+                   Suggestion suggestion) {
         this.date = LocalDateTime.now();
         this.logId = logId;
         this.moodEntry = moodEntry;
         this.journalEntry = journalEntry;
         this.triggerEntry = triggerEntry;
         this.suggestion = suggestion;
+    }
+
+    /**
+     * Returns a string representation of the UserLog object.
+     *
+     * @return a string describing the UserLog
+     */
+    @Override
+    public String toString() {
+        return "UserLog{" +
+                "userId = " + logId +
+                ", date = " + date +
+                ", moodEntry = " + moodEntry +
+                ", triggerEntry = " + triggerEntry +
+                ", journalEntry = " + journalEntry +
+                ", suggestion = '" + suggestion + '\'' +
+                '}';
     }
 }
