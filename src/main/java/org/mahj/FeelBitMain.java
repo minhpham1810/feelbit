@@ -10,6 +10,14 @@ import java.io.IOException;
 
 public class FeelBitMain extends Application {
 
+    private MainInterfaceController mainInterfaceController;
+
+    private JournalHistoryController journalHistoryController;
+
+    private LogEmotionController logEmotionController;
+
+    private MoodSuggestionHubController moodSuggestionHubController;
+
     private MainInterfaceController controller;
 
     public static void main(String[] args) {

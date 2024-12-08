@@ -89,53 +89,53 @@ public class UserAccount {
         return true;
     }
 
-    /**
-     * Prompts the user to log in by entering their username and password.
-     * The method checks if the credentials match an existing account.
-     * Users are given three attempts to log in before the system locks.
-     *
-     * @return {@code true} if login was successful, {@code false} otherwise.
-     */
-    public boolean login() {
-        while (loginAttempts > 0) {
-            System.out.print("Enter your username: ");
-            String username = scnr.nextLine();
-
-            System.out.print("Enter your password: ");
-            String password = scnr.nextLine();
-
-            Document user = userCollection.find(Filters.eq("username", username)).first();
-            if (user != null && user.getString("password").equals(password)) {
-                System.out.println("Login successful!");
-
-                // Generate a random Id;
-                userId = random.nextInt(500) + 1;
-
-                // After a successful login, ask the user if they want to make a mood entry
-                System.out.print("Would you like to record a mood entry? (yes/no): ");
-                String choice = scnr.nextLine();
-
-                if (choice.equalsIgnoreCase("yes")) {
-                    // Call recordMoodEntry method
-                    MoodEntry.recordMoodEntry(userId);
-                    break;
-                } else {
-                    System.out.println("Goodbye!");
-                }
-                return true;
-            } else {
-                loginAttempts--;
-                System.out.println("Login failed: Incorrect username or password.");
-                if (loginAttempts > 0) {
-                    System.out.println("You have " + loginAttempts + " login attempt(s) left.");
-                } else {
-                    System.out.println("Suspicious activity detected. System locked!");
-                    return false;
-                }
-            }
-        }
-        return false;
-    }
+//    /**
+//     * Prompts the user to log in by entering their username and password.
+//     * The method checks if the credentials match an existing account.
+//     * Users are given three attempts to log in before the system locks.
+//     *
+//     * @return {@code true} if login was successful, {@code false} otherwise.
+//     */
+//    public boolean login() {
+//        while (loginAttempts > 0) {
+//            System.out.print("Enter your username: ");
+//            String username = scnr.nextLine();
+//
+//            System.out.print("Enter your password: ");
+//            String password = scnr.nextLine();
+//
+//            Document user = userCollection.find(Filters.eq("username", username)).first();
+//            if (user != null && user.getString("password").equals(password)) {
+//                System.out.println("Login successful!");
+//
+//                // Generate a random Id;
+//                userId = random.nextInt(500) + 1;
+//
+//                // After a successful login, ask the user if they want to make a mood entry
+//                System.out.print("Would you like to record a mood entry? (yes/no): ");
+//                String choice = scnr.nextLine();
+//
+//                if (choice.equalsIgnoreCase("yes")) {
+//                    // Call recordMoodEntry method
+//                    MoodEntry.recordMoodEntry(userId);
+//                    break;
+//                } else {
+//                    System.out.println("Goodbye!");
+//                }
+//                return true;
+//            } else {
+//                loginAttempts--;
+//                System.out.println("Login failed: Incorrect username or password.");
+//                if (loginAttempts > 0) {
+//                    System.out.println("You have " + loginAttempts + " login attempt(s) left.");
+//                } else {
+//                    System.out.println("Suspicious activity detected. System locked!");
+//                    return false;
+//                }
+//            }
+//        }
+//        return false;
+//    }
 
     /**
      * Method to retrieve the userId

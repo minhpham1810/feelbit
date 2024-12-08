@@ -18,14 +18,19 @@
  */
 package org.mahj;
 
+import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextArea;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
+import org.mahj.feelBitMoodTracking.*;
 
 public class LogEmotionController {
     @FXML
@@ -38,28 +43,28 @@ public class LogEmotionController {
     private URL location;
 
     @FXML
-    private Button angryBtn;
+    private ToggleButton angryBtn;
 
     @FXML
-    private Button blehBtn;
+    private ToggleButton blehBtn;
 
     @FXML
-    private Button confusedBtn;
+    private ToggleButton confusedBtn;
 
     @FXML
     private HBox emojiChoices;
 
     @FXML
-    private Button happyBtn;
+    private ToggleButton happyBtn;
 
     @FXML
     private TextArea journalTextArea;
 
     @FXML
-    private Button prayingBtn;
+    private ToggleButton prayingBtn;
 
     @FXML
-    private Button sadBtn;
+    private ToggleButton sadBtn;
 
     @FXML
     private Button submitBtn;
@@ -68,10 +73,15 @@ public class LogEmotionController {
     private ComboBox<String> triggerChoiceBox;
 
     @FXML
+    private Button backBtn;
+
+    @FXML
     void initialize() {
         assert angryBtn != null : "fx:id=\"angryBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
+        assert backBtn != null : "fx:id=\"backBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert blehBtn != null : "fx:id=\"blehBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert confusedBtn != null : "fx:id=\"confusedBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
+        assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert emojiChoices != null : "fx:id=\"emojiChoices\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert happyBtn != null : "fx:id=\"happyBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert journalTextArea != null : "fx:id=\"journalTextArea\" was not injected: check your FXML file 'LogEmotion.fxml'.";
@@ -79,13 +89,143 @@ public class LogEmotionController {
         assert sadBtn != null : "fx:id=\"sadBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert submitBtn != null : "fx:id=\"submitBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert triggerChoiceBox != null : "fx:id=\"triggerChoiceBox\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'LogEmotion.fxml'.";
 
 
-        this.triggerChoiceBox.getItems().addAll("WORK", "SCHOOL","SOCIAL", "LOVE","FAMILY","CUSTOM");
+        this.triggerChoiceBox.getItems().addAll("<TRIGGER>  ","WORK", "SCHOOL", "SOCIAL", "LOVE", "FAMILY", "CUSTOM");
+
+        initEventHandlers();
 
     }
 
+    /**
+     * Store current user log
+     */
+    public UserLog currentLog;
 
+    /**
+     * Store selected emoji
+     */
+    public MoodEntry emoji;
+
+    /**
+     * Journal entry to be displayed in MoodSuggestionHub
+     */
+    public static String journalDisplay;
+
+    /**
+     * Suggestion to be displayed in MoodSuggestionHub
+     */
+    public static String suggestionDisplay;
+
+    private void navigateTo(String fxmlFile) {
+        try {
+            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
+            Stage stage = (Stage) displayPane.getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public String getJournalDisplay() {
+        return journalDisplay;
+    }
+
+    public String getSuggestionDisplay() {
+        return suggestionDisplay;
+    }
+
+    public void initEventHandlers() {
+
+        // Back button to go back to main interface
+        this.backBtn.setOnAction(event -> {
+            navigateTo("/MainInterface.fxml");
+            loadSection("/MainInterface.fxml");
+        });
+
+        // Event handler for submit button
+        this.submitBtn.setOnAction(event -> {
+
+            // store journal input
+            String inputText = journalTextArea.getText();
+            JournalEntry journalEntry = new JournalEntry(inputText);
+
+            // store trigger selection
+            String selectedTrigger = triggerChoiceBox.getValue();
+            TriggerEntry trigger = new TriggerEntry();
+            switch (selectedTrigger) {
+                case "WORK":
+                    trigger.setTrigger(Trigger.WORK);
+                case "SCHOOL":
+                    trigger.setTrigger(Trigger.SCHOOL);
+                case "SOCIAL":
+                    trigger.setTrigger(Trigger.SOCIAL);
+                case "LOVE":
+                    trigger.setTrigger(Trigger.LOVE);
+                case "FAMILY":
+                    trigger.setTrigger(Trigger.FAMILY);
+            }
+
+            // Generate suggestion
+            Suggestion suggestion = new Suggestion();
+            suggestion.generateSuggestion(journalEntry, trigger, this.emoji);
+
+            currentLog = new UserLog(0, this.emoji, journalEntry, trigger, suggestion);
+
+            journalDisplay = journalEntry.toString();
+            suggestionDisplay = suggestion.toString();
+            System.out.println(currentLog);
+            // Move to MoodSuggestionHub
+            navigateTo("/MoodSuggestionHub.fxml");
+            loadSection("/MoodSuggestionHub.fxml");
+        });
+
+        // Set up toggle group for emoji selection
+        ToggleGroup group = new ToggleGroup();
+        happyBtn.setToggleGroup(group);
+        sadBtn.setToggleGroup(group);
+        blehBtn.setToggleGroup(group);
+        sadBtn.setToggleGroup(group);
+        angryBtn.setToggleGroup(group);
+        prayingBtn.setToggleGroup(group);
+
+        group.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                // Get the selected emoji button
+                ToggleButton selectedButton = (ToggleButton) newValue.getToggleGroup().getSelectedToggle();
+                String selectedEmojiId = selectedButton.getId();
+                this.emoji = new MoodEntry();
+                switch (selectedEmojiId) {
+                    case "happyBtn":
+                        this.emoji.setEmoji(Emoji.HAPPY);
+                    case "blehBtn":
+                        this.emoji.setEmoji(Emoji.BLEH);
+                    case "confusedBtn":
+                        this.emoji.setEmoji(Emoji.CONFUSED);
+                    case "sadBtn":
+                        this.emoji.setEmoji(Emoji.SAD);
+                    case "angryBtn":
+                        this.emoji.setEmoji(Emoji.ANGRY);
+                    case "prayingBtn":
+                        this.emoji.setEmoji(Emoji.GRATEFUL);
+                }
+
+            }
+        });
+    }
+
+    // Utility method to load a section into the content area
+    private void loadSection(String fxmlFile) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
+            AnchorPane newSection = loader.load();  // Load the section FXML
+            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
+
+
+
 
