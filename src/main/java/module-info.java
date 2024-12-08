@@ -1,5 +1,4 @@
 module csci205_final_project {
-    requires java.base;
     requires java.desktop;
     requires java.sql;
     requires javafx.graphics;
@@ -10,6 +9,7 @@ module csci205_final_project {
     requires org.mongodb.driver.sync.client;
     requires org.mongodb.driver.core;
     requires org.mongodb.bson;
+    requires jdk.jfr;
 
     opens org.mahj.feelBitLogin to javafx.graphics;
     exports org.mahj;
