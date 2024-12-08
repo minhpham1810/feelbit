@@ -20,6 +20,7 @@ package org.mahj;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -68,14 +69,12 @@ public class MainInterfaceController {
         assert ViewStatGraphButton != null : "fx:id=\"ViewStatGraphButton\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert WelcomeBanner != null : "fx:id=\"WelcomeBanner\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'MainInterface.fxml'.";
-
-        LogMoodButton.setOnAction(event -> navigateTo("/LogEmotion.fxml"));
-        ViewJournalEntryButton.setOnAction(event -> navigateTo("/JournalHistory.fxml"));
+        initEventHandlers();
     }
 
     private void navigateTo(String fxmlFile) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
+            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
             Stage stage = (Stage) displayPane.getScene().getWindow();
             stage.setScene(new Scene(root));
         } catch (IOException e) {
@@ -96,9 +95,11 @@ public class MainInterfaceController {
 
     public void initEventHandlers() {
         this.LogMoodButton.setOnAction(event -> {
+            navigateTo("/LogEmotion.fxml");
             loadSection("/LogEmotion.fxml");
         });
         this.ViewJournalEntryButton.setOnAction(event -> {
+            navigateTo("/Journal History.fxml");
             loadSection("/Journal History.fxml");
         });
     }

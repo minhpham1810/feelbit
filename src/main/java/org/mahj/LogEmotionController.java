@@ -20,6 +20,7 @@ package org.mahj;
 
 import java.io.IOException;
 import java.net.URL;
+import java.util.Objects;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -73,7 +74,7 @@ public class LogEmotionController {
     private ComboBox<String> triggerChoiceBox;
 
     @FXML
-    private Button backButton;
+    private Button backBtn;
 
     @FXML
     void initialize() {
@@ -88,26 +89,44 @@ public class LogEmotionController {
         assert submitBtn != null : "fx:id=\"submitBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert triggerChoiceBox != null : "fx:id=\"triggerChoiceBox\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        // assert backButton != null : "fx:id=\"backButton\" was not injected: check your FXML file 'LogEmotion.fxml'.";
+        assert backBtn != null : "fx:id=\"backButton\" was not injected: check your FXML file 'LogEmotion.fxml'.";
 
 
         this.triggerChoiceBox.getItems().addAll("WORK", "SCHOOL", "SOCIAL", "LOVE", "FAMILY", "CUSTOM");
+        initEventHandlers();
+
+    }
+
+
+    private void navigateTo(String fxmlFile) {
+        try {
+            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
+            Stage stage = (Stage) displayPane.getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void initEventHandlers() {
+        backBtn.setOnAction(event -> {
+            navigateTo("/MainInterface.fxml");
+            loadSection("/MainInterface.fxml");
+        });
+    }
+
+    // Utility method to load a section into the content area
+    private void loadSection(String fxmlFile) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
+            AnchorPane newSection = loader.load();  // Load the section FXML
+            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
-//    private void saveEmotionAndNavigate() {
-//        // Code to save emotion data
-//        navigateTo("/MainInterface.fxml");
-//    }
 
-//    private void navigateTo(String fxmlFile) {
-//        try {
-//            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
-//            Stage stage = (Stage) displayPane.getScene().getWindow();
-//            stage.setScene(new Scene(root));
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//    }
 
 
 
