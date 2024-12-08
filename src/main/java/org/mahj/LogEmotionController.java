@@ -18,14 +18,19 @@
  */
 package org.mahj;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
 
 public class LogEmotionController {
     @FXML
@@ -68,6 +73,9 @@ public class LogEmotionController {
     private ComboBox<String> triggerChoiceBox;
 
     @FXML
+    private Button backButton;
+
+    @FXML
     void initialize() {
         assert angryBtn != null : "fx:id=\"angryBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert blehBtn != null : "fx:id=\"blehBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
@@ -80,10 +88,28 @@ public class LogEmotionController {
         assert submitBtn != null : "fx:id=\"submitBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert triggerChoiceBox != null : "fx:id=\"triggerChoiceBox\" was not injected: check your FXML file 'LogEmotion.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'LogEmotion.fxml'.";
+        assert backButton != null : "fx:id=\"backButton\" was not injected: check your FXML file 'LogEmotion.fxml'.";
+
 
 
         this.triggerChoiceBox.getItems().addAll("WORK", "SCHOOL","SOCIAL", "LOVE","FAMILY","CUSTOM");
+        backButton.setOnAction(event -> navigateTo("/MainInterface.fxml"));
+        submitBtn.setOnAction(event -> saveEmotionAndNavigate());
 
+    }
+    private void saveEmotionAndNavigate() {
+        // Code to save emotion data
+        navigateTo("/MainInterface.fxml");
+    }
+
+    private void navigateTo(String fxmlFile) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
+            Stage stage = (Stage) displayPane.getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
 

@@ -1,5 +1,6 @@
 package org.mahj;
 
+import java.io.IOException;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,10 +10,13 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 
 public class JournalHistoryController {
 
@@ -41,6 +45,7 @@ public class JournalHistoryController {
     private AnchorPane displayPane;
 
 
+
     @FXML
     void initialize() {
         assert JournalHistory != null : "fx:id=\"JournalHistory\" was not injected: check your FXML file 'Journal History.fxml'.";
@@ -50,7 +55,17 @@ public class JournalHistoryController {
         assert journalComboBox != null : "fx:id=\"journalComboBox\" was not injected: check your FXML file 'Journal History.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'Journal History.fxml'.";
 
-
+        // Event handler for backButton
+        backButton.setOnAction(event -> navigateTo("/MainInterface.fxml"));
+    }
+    private void navigateTo(String fxmlFile) {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
+            Stage stage = (Stage) displayPane.getScene().getWindow();
+            stage.setScene(new Scene(root));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     // Utility method to load a section into the content area
