@@ -73,11 +73,9 @@ public class MoodEntry implements Serializable {
         // Create MoodEntry
         MoodEntry moodEntry = new MoodEntry(selectedEmoji, trigger, journalEntry);
 
-//        System.out.println("\nMood Entry Recorded:");
-//        System.out.println(moodEntry);
         Suggestion suggestion = new Suggestion();
         suggestion.generateSuggestion(journalEntry, trigger, moodEntry);
-//        System.out.println(suggestion);
+
 
         // STORE everything in the UserLog
         UserLog userLog = new UserLog(id, moodEntry, journalEntry, trigger, suggestion);

@@ -21,6 +21,7 @@ package org.mahj.feelBitMoodTracking;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Scanner;
+import org.mahj.feelBitMoodTracking.LogFile;
 
 /**
  * Class representing a journal entry.
@@ -51,7 +52,7 @@ public class JournalEntry implements Serializable {
         JournalEntry journalEntry = null;
 
         System.out.println("\nWould you like to create a journal entry, view, or delete? (create/view/delete): ");
-        String action = scanner.nextLine();
+        String action = scanner.nextLine().strip();
 
         switch (action.toLowerCase()) {
             case "create":
@@ -60,6 +61,9 @@ public class JournalEntry implements Serializable {
                 journalEntry = new JournalEntry(content);
                 break;
             case "view":
+//                System.out.print("Name of file you want to view: ");
+//                String name = scanner.nextLine();
+                LogFile.loadLogs("log1.ser");
                 System.out.println("Journal entry content: (No content available, create one first)");
                 break;
             case "delete":
