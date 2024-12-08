@@ -20,6 +20,7 @@ package org.mahj;
 import java.io.IOException;
 import java.net.URL;
 import java.util.Map;
+import java.util.Objects;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -40,7 +41,7 @@ public class MoodSuggestionHubController {
     private URL location;
 
     @FXML
-    private Button BackButton;
+    private Button backToHomepageBtn;
 
     @FXML
     private ImageView Banner;
@@ -63,24 +64,43 @@ public class MoodSuggestionHubController {
 
     @FXML
     void initialize() {
-        assert BackButton != null : "fx:id=\"BackButton\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
+        assert backToHomepageBtn != null : "fx:id=\"backToHomepageBtn\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert Banner != null : "fx:id=\"Banner\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert EntryDisplay != null : "fx:id=\"EntryDisplay\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert EntryLabel != null : "fx:id=\"EntryLabel\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert SuggestionDisplay != null : "fx:id=\"SuggestionDisplay\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert SuggestionLabel != null : "fx:id=\"SuggestionLabel\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
-        BackButton.setOnAction(event -> navigateTo("/Journal History.fxml"));
+        initEventHandlers();
 
         SuggestionDisplay.setEditable(false);
         EntryDisplay.setEditable(false);
 
     }
+
+    private void initEventHandlers() {
+        backToHomepageBtn.setOnAction(event -> {
+            navigateTo("/MainInterface.fxml");
+            loadSection("/MainInterface.fxml");
+
+        });
+    }
+
     private void navigateTo(String fxmlFile) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource(fxmlFile));
+            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
             Stage stage = (Stage) displayPane.getScene().getWindow();
             stage.setScene(new Scene(root));
         } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    // Utility method to load a section into the content area
+    private void loadSection(String fxmlFile) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
+            AnchorPane newSection = loader.load();  // Load the section FXML
+            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

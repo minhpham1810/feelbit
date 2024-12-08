@@ -14,5 +14,6 @@ module csci205_final_project {
     opens org.mahj.feelBitLogin to javafx.graphics;
     exports org.mahj;
     opens org.mahj to javafx.fxml;
+    exports org.mahj.feelBitMoodTracking to javafx.fxml;
 }
 

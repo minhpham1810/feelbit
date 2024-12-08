@@ -4,6 +4,7 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleButton?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -21,43 +22,43 @@
          <Font size="42.0" />
       </font>
    </Label>
-   <HBox fx:id="emojiChoices" layoutX="4.0" layoutY="101.0" prefHeight="46.0" prefWidth="326.0" style="-fx-background-color: ebfffd;" AnchorPane.leftAnchor="4.0" AnchorPane.rightAnchor="4.0">
-      <Button fx:id="happyBtn" mnemonicParsing="false" style="-fx-background-color: transparent;">
+   <HBox fx:id="emojiChoices" layoutX="4.0" layoutY="101.0" style="-fx-background-color: ebfffd;" AnchorPane.leftAnchor="4.0" AnchorPane.rightAnchor="4.0">
+      <ToggleButton fx:id="happyBtn" mnemonicParsing="false" style="-fx-background-color: transparent;">
          <graphic>
             <ImageView fitHeight="200.0" fitWidth="28.0" preserveRatio="true">
-               <Image url="@assets/icons/happy%20emoji.png"/>
+               <Image url="@assets/icons/happy%20emoji.png" />
             </ImageView>
          </graphic>
-      </Button>
-      <Button fx:id="blehBtn" mnemonicParsing="false" style="-fx-background-color: transparent;">
+      </ToggleButton>
+      <ToggleButton fx:id="sadBtn" mnemonicParsing="false" style="-fx-background-color: transparent;">
          <graphic>
             <ImageView fitHeight="200.0" fitWidth="28.0" preserveRatio="true">
-               <Image url="@assets/icons/bleh%20emoji.png"/>
+               <Image url="@assets/icons/sad%20emoji.png" />
             </ImageView>
          </graphic>
-      </Button>
-      <Button fx:id="confusedBtn" mnemonicParsing="false" style="-fx-background-color: transparent;">
+      </ToggleButton>
+      <ToggleButton fx:id="blehBtn" layoutX="64.0" layoutY="10.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
          <graphic>
             <ImageView fitHeight="200.0" fitWidth="28.0" preserveRatio="true">
-               <Image url="@assets/icons/confused%20emoji.png"/>
+               <Image url="@assets/icons/bleh%20emoji.png" />
             </ImageView>
          </graphic>
-      </Button>
-      <Button fx:id="sadBtn" mnemonicParsing="false" prefHeight="44.0" prefWidth="54.0" style="-fx-background-color: transparent;">
+      </ToggleButton>
+      <ToggleButton fx:id="confusedBtn" layoutX="257.0" layoutY="10.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
          <graphic>
             <ImageView fitHeight="200.0" fitWidth="28.0" preserveRatio="true">
-               <Image url="@assets/icons/sad%20emoji.png"/>
+               <Image url="@assets/icons/confused%20emoji.png" />
             </ImageView>
          </graphic>
-      </Button>
-      <Button fx:id="angryBtn" mnemonicParsing="false" style="-fx-background-color: transparent;">
+      </ToggleButton>
+      <ToggleButton fx:id="angryBtn" layoutX="257.0" layoutY="10.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
          <graphic>
             <ImageView fitHeight="200.0" fitWidth="28.0" preserveRatio="true">
-               <Image url="@assets/icons/angry%20amoji.png"/>
+               <Image url="@assets/icons/angry%20amoji.png" />
             </ImageView>
          </graphic>
-      </Button>
-      <Button fx:id="prayingBtn" mnemonicParsing="false" style="-fx-background-color: transparent;">
+      </ToggleButton>
+      <ToggleButton fx:id="prayingBtn" layoutX="257.0" layoutY="10.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
          <graphic>
             <ImageView fitHeight="200.0" fitWidth="28.0" preserveRatio="true">
                <image>
@@ -65,12 +66,12 @@
                </image>
             </ImageView>
          </graphic>
-      </Button>
+      </ToggleButton>
    </HBox>
    <Button fx:id="backBtn" layoutX="4.0" layoutY="12.0" minWidth="31.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="31.0" style="-fx-background-color: transparent;" text="Button">
       <graphic>
          <ImageView fitWidth="28.0" preserveRatio="true">
-            <Image url="@assets/icons/arrow%20back.png"/>
+            <Image url="@assets/icons/arrow%20back.png" />
          </ImageView>
       </graphic>
    </Button>

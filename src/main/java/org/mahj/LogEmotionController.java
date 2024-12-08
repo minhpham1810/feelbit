@@ -26,12 +26,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import org.mahj.feelBitMoodTracking.UserLog;
 
 public class LogEmotionController {
     @FXML
@@ -44,28 +43,28 @@ public class LogEmotionController {
     private URL location;
 
     @FXML
-    private Button angryBtn;
+    private ToggleButton angryBtn;
 
     @FXML
-    private Button blehBtn;
+    private ToggleButton blehBtn;
 
     @FXML
-    private Button confusedBtn;
+    private ToggleButton confusedBtn;
 
     @FXML
     private HBox emojiChoices;
 
     @FXML
-    private Button happyBtn;
+    private ToggleButton happyBtn;
 
     @FXML
     private TextArea journalTextArea;
 
     @FXML
-    private Button prayingBtn;
+    private ToggleButton prayingBtn;
 
     @FXML
-    private Button sadBtn;
+    private ToggleButton sadBtn;
 
     @FXML
     private Button submitBtn;
@@ -92,10 +91,14 @@ public class LogEmotionController {
         assert backBtn != null : "fx:id=\"backButton\" was not injected: check your FXML file 'LogEmotion.fxml'.";
 
 
-        this.triggerChoiceBox.getItems().addAll("WORK", "SCHOOL", "SOCIAL", "LOVE", "FAMILY", "CUSTOM");
+        this.triggerChoiceBox.getItems().addAll("<TRIGGER>  ","WORK", "SCHOOL", "SOCIAL", "LOVE", "FAMILY", "CUSTOM");
+
         initEventHandlers();
 
     }
+
+    public UserLog currentLog;
+
 
 
     private void navigateTo(String fxmlFile) {
@@ -109,9 +112,29 @@ public class LogEmotionController {
     }
 
     public void initEventHandlers() {
-        backBtn.setOnAction(event -> {
+        this.backBtn.setOnAction(event -> {
             navigateTo("/MainInterface.fxml");
             loadSection("/MainInterface.fxml");
+        });
+        this.submitBtn.setOnAction(event -> {
+
+        });
+
+        ToggleGroup group = new ToggleGroup();
+        happyBtn.setToggleGroup(group);
+        sadBtn.setToggleGroup(group);
+        blehBtn.setToggleGroup(group);
+        sadBtn.setToggleGroup(group);
+        angryBtn.setToggleGroup(group);
+        prayingBtn.setToggleGroup(group);
+
+        group.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                // Get the selected emoji button
+                Button selectedButton = (Button) newValue.getToggleGroup().getSelectedToggle();
+                String selectedEmojiId = selectedButton.getId();
+                
+            }
         });
     }
 
