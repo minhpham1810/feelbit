@@ -83,5 +83,6 @@ public class JournalHistoryController {
         this.backButton.setOnAction(event -> {
             loadSection("/MainInterface.fxml");
         });
-}
+    }
+
 }
