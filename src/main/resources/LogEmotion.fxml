@@ -61,9 +61,7 @@
       <ToggleButton fx:id="prayingBtn" layoutX="257.0" layoutY="10.0" mnemonicParsing="false" style="-fx-background-color: transparent;">
          <graphic>
             <ImageView fitHeight="200.0" fitWidth="28.0" preserveRatio="true">
-               <image>
-                  <Image url="@assets/icons/praying%20emoji.png" />
-               </image>
+               <Image url="@assets/icons/praying%20emoji.png"/>
             </ImageView>
          </graphic>
       </ToggleButton>

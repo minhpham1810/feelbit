@@ -52,34 +52,34 @@ import org.mahj.feelBitMoodTracking.MoodEntry;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
-        UserAccount loginService = new UserAccount();
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("\nChoose an option:");
-        System.out.println("1. Create Account");
-        System.out.println("2. Login");
-        System.out.println("3. Exit");
-        int choice = scanner.nextInt();
-        scanner.nextLine(); // Consume newline
-
-        if (choice == 3) {
-            MongoDBConnect.closeConnection();
-            System.out.println("Exiting...");
-            return;
-        }
-
-        switch (choice) {
-            case 1:
-                loginService.createAccount();
-                break;
-            case 2:
-                loginService.login();
-                break;
-            default:
-                System.out.println("Invalid choice. Try again.");
-        }
-
-    }
+//    public static void main(String[] args) {
+//        UserAccount loginService = new UserAccount();
+//        Scanner scanner = new Scanner(System.in);
+//
+//        System.out.println("\nChoose an option:");
+//        System.out.println("1. Create Account");
+//        System.out.println("2. Login");
+//        System.out.println("3. Exit");
+//        int choice = scanner.nextInt();
+//        scanner.nextLine(); // Consume newline
+//
+//        if (choice == 3) {
+//            MongoDBConnect.closeConnection();
+//            System.out.println("Exiting...");
+//            return;
+//        }
+//
+//        switch (choice) {
+//            case 1:
+//                loginService.createAccount();
+//                break;
+//            case 2:
+//                loginService.login();
+//                break;
+//            default:
+//                System.out.println("Invalid choice. Try again.");
+//        }
+//
+//    }
 }
 

@@ -63,7 +63,7 @@ public class MoodSuggestionHubController {
 
 
     @FXML
-    void initialize() {
+    void initialize() throws InstantiationException, IllegalAccessException {
         assert backToHomepageBtn != null : "fx:id=\"backToHomepageBtn\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert Banner != null : "fx:id=\"Banner\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert EntryDisplay != null : "fx:id=\"EntryDisplay\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
@@ -71,8 +71,9 @@ public class MoodSuggestionHubController {
         assert SuggestionDisplay != null : "fx:id=\"SuggestionDisplay\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert SuggestionLabel != null : "fx:id=\"SuggestionLabel\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         initEventHandlers();
-
+        SuggestionDisplay.setText(LogEmotionController.suggestionDisplay);
         SuggestionDisplay.setEditable(false);
+        EntryDisplay.setText(LogEmotionController.journalDisplay);
         EntryDisplay.setEditable(false);
 
     }

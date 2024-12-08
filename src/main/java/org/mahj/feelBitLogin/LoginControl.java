@@ -11,16 +11,16 @@ public class LoginControl {
         userAccount = new UserAccount();
     }
 
-    public void handleLogin(TextField usernameField, PasswordField passwordField) {
-        String username = usernameField.getText();
-        String password = passwordField.getText();
-
-        if (userAccount.login()) {
-            showAlert("Success", "Login successful!");
-        } else {
-            showAlert("Error", "Login failed. Check your credentials.");
-        }
-    }
+//    public void handleLogin(TextField usernameField, PasswordField passwordField) {
+//        String username = usernameField.getText();
+//        String password = passwordField.getText();
+//
+//        if (userAccount.login()) {
+//            showAlert("Success", "Login successful!");
+//        } else {
+//            showAlert("Error", "Login failed. Check your credentials.");
+//        }
+//    }
 
     public void handleCreateAccount(TextField usernameField, PasswordField passwordField) {
         String username = usernameField.getText();
