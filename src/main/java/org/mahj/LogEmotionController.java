@@ -137,7 +137,7 @@ public class LogEmotionController {
 
     public void initEventHandlers() {
 
-        // Back button to go back to main interface
+        // Back button to go back to the main interface
         this.backBtn.setOnAction(event -> {
             navigateTo("/MainInterface.fxml");
             loadSection("/MainInterface.fxml");

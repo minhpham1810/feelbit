@@ -20,17 +20,22 @@ public class FeelBitMain extends Application {
 
     private MainInterfaceController controller;
 
+    private CreateAccountController createAcc;
+
+    private LoginController loginController;
+
     public static void main(String[] args) {
         launch(args);
     }
 
     @Override
     public void start(Stage primaryStage) {
+        // Login or create an account for first time users
         try {
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/MainInterface.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/Login.fxml"));
             Parent root = fxmlLoader.load();
-            this.controller = fxmlLoader.getController();
-            this.controller.initEventHandlers();
+            this.loginController = fxmlLoader.getController();
+            this.loginController.initEventHandlers();
             Scene scene = new Scene(root);
             primaryStage.setTitle("FeelBit");
             primaryStage.setScene(scene);
