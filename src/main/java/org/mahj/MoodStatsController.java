@@ -49,12 +49,17 @@ public class MoodStatsController {
     @FXML
     private Button backBtn;
 
+    private Helper helper;
+
 
     @FXML
     void initialize() {
         assert mainLabel != null : "fx:id=\"MoodStatsController\" was not injected: check your FXML file 'MoodStats.fxml'.";
         assert backBtn != null : "fx:id=\"backBtn\" was not injected: check your FXML file 'MoodStats.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'MoodStats.fxml'.";
+
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
 
         // Initialize the mood data map
         moodData = new HashMap<>();
@@ -114,8 +119,10 @@ public class MoodStatsController {
     }
     private void initEventHandlers() {
         backBtn.setOnAction(event -> {
-            navigateTo("/MainInterface.fxml");
-            loadSection("/MainInterface.fxml");
+            helper.navigateTo("/MainInterface.fxml");
+            helper.navigateTo("/MainInterface.fxml");
+//            navigateTo("/MainInterface.fxml");
+//            loadSection("/MainInterface.fxml");
         });
     }
 
