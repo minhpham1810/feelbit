@@ -40,6 +40,9 @@ import javafx.util.Duration;
 import org.bson.Document;
 import org.mahj.feelBitLogin.UserAccount;
 
+/**
+ * Class that handles all the controllers to create an account.
+ */
 public class CreateAccountController {
 
     @FXML
@@ -79,6 +82,9 @@ public class CreateAccountController {
 
     }
 
+    /**
+     * Implements required actions while creating an account.
+     */
     public void initEventHandlers() {
         createAccountBtn.setOnAction(event -> {
             UserAccount userDatabase = new UserAccount();
@@ -88,6 +94,7 @@ public class CreateAccountController {
             Document query = new Document("username", usernameInput);
             Document existingUser = userDatabase.getUserCollection().find(query).first();
 
+            // User is non-existent in the database
             if (existingUser != null) {
                 crtAccUsername.clear();
                 crtAccPassword.clear();
@@ -113,6 +120,10 @@ public class CreateAccountController {
         });
     }
 
+    /**
+     * Helper function to help move from one page to another.
+     * @param fxmlFile - The fxml file parsed.
+     */
     public void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
@@ -123,7 +134,11 @@ public class CreateAccountController {
         }
     }
 
-    // Utility method to load a section into the content area
+    /**
+     * Utility method to load a section into the content area
+     *
+     * @param fxmlFile
+     */
     public void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
