@@ -8,26 +8,36 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Class used to run the whole feelBit App.
+ */
 public class FeelBitMain extends Application {
-
+    /** Home page controller */
     private MainInterfaceController mainInterfaceController;
 
+    /** Journal History page controller */
     private JournalHistoryController journalHistoryController;
 
+    /** Log emotion page controller */
     private LogEmotionController logEmotionController;
 
+    /** MoodSuggestion page controller */
     private MoodSuggestionHubController moodSuggestionHubController;
 
-    private MainInterfaceController controller;
-
+    /** Create account page controller */
     private CreateAccountController createAcc;
 
+    /** Login page controller */
     private LoginController loginController;
 
     public static void main(String[] args) {
         launch(args);
     }
 
+    /**
+     * Start method to run the project.
+     * @param primaryStage - The stage where everything takes place
+     */
     @Override
     public void start(Stage primaryStage) {
         // Login or create an account for first time users
