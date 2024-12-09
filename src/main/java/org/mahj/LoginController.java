@@ -38,6 +38,7 @@ import org.bson.types.ObjectId;
 import org.mahj.feelBitLogin.UserAccount;
 import org.bson.Document;
 import com.mongodb.client.model.Filters;
+import org.mahj.JournalHistoryController;
 
 public class LoginController {
 
@@ -129,12 +130,15 @@ public class LoginController {
                 // navigate to homepage
                 popUpLabel.setText("Login successful! Redirecting...");
                 PauseTransition delay = new PauseTransition(Duration.seconds(1));
+                // In LoginController, after successful login
 
                 delay.setOnFinished(e -> {
                     navigateTo("/MainInterface.fxml");
                     loadSection("/MainInterface.fxml");
                 });
                 delay.play();
+
+
 
             } else { // Unsuccessful case: prompts user to login again
                 usernameInput.clear();
