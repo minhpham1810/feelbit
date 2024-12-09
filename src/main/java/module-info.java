@@ -10,6 +10,7 @@ module csci205_final_project {
     requires org.mongodb.driver.core;
     requires org.mongodb.bson;
     requires jdk.jfr;
+    requires org.junit.jupiter;
 
     opens org.mahj.feelBitLogin to javafx.graphics;
     exports org.mahj;

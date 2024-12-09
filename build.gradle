@@ -42,8 +42,8 @@ javafx {
 }
 
 dependencies {
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.2'
-    testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.8.2'
+    testImplementation platform('org.junit:junit-bom')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
 
 //    implementation 'org.postgresql:postgresql:42.7.4' // Ensure the version matches your PostgreSQL version
 
@@ -61,7 +61,6 @@ dependencies {
 
     implementation 'org.slf4j:slf4j-api:2.0.16'
     implementation 'org.slf4j:slf4j-simple:2.0.16'
-
 }
 
 application {

@@ -107,7 +107,7 @@ public class LoginController {
 
     public void initEventHandlers() {
         loginBtn.setOnAction(event -> {
-            // New UserAccount instance to access existing accounts database
+            // New UserAccount instance to access an existing accounts database
             UserAccount userDatabase = new UserAccount();
 
             // Retrieve user input for username and password
