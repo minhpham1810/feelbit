@@ -42,33 +42,6 @@ public class TriggerEntry implements Serializable {
 
     }
 
-//    /**
-//     * Static method to prompt the user to select a trigger.
-//     * The user can choose from predefined categories or specify a custom trigger.
-//     *
-//     * @param scanner       the scanner object to read user input
-//     * @return a new TriggerEntry based on user input
-//     */
-//    public static TriggerEntry selectTrigger(Scanner scanner) {
-//        Trigger selectedTrigger = null;
-//        boolean isTriggerSelected = false;
-//
-//        while (!isTriggerSelected) {
-//            System.out.println("\nWhat triggered this mood? Choose a category:");
-//            for (int i = 0; i < Trigger.values().length; i++) {
-//                System.out.println((i + 1) + ". " + Trigger.values()[i]);
-//            }
-//            System.out.print("Enter your choice (1-" + Trigger.values().length + "): ");
-//            int triggerChoice = scanner.nextInt();
-//            scanner.nextLine(); // Consume newline
-//            selectedTrigger = Trigger.values()[triggerChoice - 1];
-//
-//            isTriggerSelected = true;
-//        }
-//
-//        return new TriggerEntry(selectedTrigger);
-//    }
-
     /**
      * Returns a string representation of the TriggerEntry object.
      *

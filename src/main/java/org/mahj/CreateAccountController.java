@@ -75,41 +75,9 @@ public class CreateAccountController {
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'CreateAccount.fxml'.";
         assert popUpLabel != null : "fx:id=\"popupLabel\" was not injected: check your FXML file 'CreateAccount.fxml'.";
 
-//        createAccountBtn.setOnAction(event -> handleCreateAccount());
         initEventHandlers();
 
     }
-
-//    private void handleCreateAccount() {
-//        String username = crtAccUsername.getText();
-//        String password = crtAccPassword.getText();
-//
-//        if (username.isEmpty() || password.isEmpty()) {
-//            System.out.println("Error: All fields must be filled out.");
-//            showError("Error: All fields must be filled out.");
-//        }
-//
-//        if (userAccount.createAccount()){
-//            System.out.println("Account created successfully.");
-////            goToHomeScreen();
-//        }
-//    }
-//
-//    private void showError(String errorMsg){
-//        Alert alert = new Alert(Alert.AlertType.ERROR);
-//        alert.setTitle("Error");
-//        alert.setHeaderText("Account Creation Error");
-//        alert.setContentText(errorMsg);
-//        alert.showAndWait();
-//    }
-//
-//    private void goToHomeScreen() {
-//        try {
-//            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/HomeScreen.fxml"));
-//            Stage stage = (Stage) createAccountBtn.getScene().getWindow();
-//            stage.setScene(new Scene(loader.load()));
-//        } catch (IO
-//    }
 
     public void initEventHandlers() {
         createAccountBtn.setOnAction(event -> {
