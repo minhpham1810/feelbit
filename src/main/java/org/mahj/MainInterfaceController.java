@@ -102,6 +102,16 @@ public class MainInterfaceController {
             navigateTo("/Journal History.fxml");
             loadSection("/Journal History.fxml");
         });
-    }
+        this.ViewStatGraphButton.setOnAction(event -> {
+            navigateTo("/MoodStats.fxml");
+            loadSection("/MoodStats.fxml");
+        });
+
+
+        }
+
 
 }
+
+
+
