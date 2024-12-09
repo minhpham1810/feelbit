@@ -20,8 +20,11 @@ package org.mahj;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.ResourceBundle;
+
+import com.mongodb.client.MongoCollection;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -30,6 +33,8 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
+import org.bson.Document;
+import org.mahj.feelBitLogin.MongoDBConnect;
 import org.mahj.feelBitMoodTracking.*;
 
 public class LogEmotionController {
@@ -170,12 +175,18 @@ public class LogEmotionController {
             Suggestion suggestion = new Suggestion();
             suggestion.generateSuggestion(journalEntry, trigger, this.emoji);
 
-            currentLog = new UserLog(0, this.emoji, journalEntry, trigger, suggestion);
+            // Store the current userLog to the database
+            currentLog = new UserLog(LoginController.userObjectId, this.emoji, journalEntry, trigger, suggestion);
+            MongoCollection<Document> userLogDatabase = MongoDBConnect.getDatabase().getCollection("userLogs");
+            Document userLogDoc = convertUserLogToDocument(currentLog);
+            userLogDatabase.insertOne(userLogDoc);
 
+            // Store information to show in MoodSuggestionHub
             journalDisplay = journalEntry.toString();
             suggestionDisplay = suggestion.toString();
             System.out.println(currentLog);
-            // Move to MoodSuggestionHub
+
+            // Move to MoodSuggestionHub to view suggestion
             navigateTo("/MoodSuggestionHub.fxml");
             loadSection("/MoodSuggestionHub.fxml");
         });
@@ -223,6 +234,17 @@ public class LogEmotionController {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public Document convertUserLogToDocument(UserLog userLog) {
+        Document doc = new Document();
+        doc.append("logId", userLog.getLogId());
+        doc.append("date", userLog.getDate().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));  // Formatting LocalDateTime
+        doc.append("moodEntry", userLog.getMoodEntry().toString());
+        doc.append("journalEntry", userLog.getJournalEntry().toString());
+        doc.append("triggerEntry", userLog.getTriggerEntry().toString());
+        doc.append("suggestion", userLog.getSuggestion().toString());
+        return doc;
     }
 }
 

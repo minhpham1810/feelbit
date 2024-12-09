@@ -22,16 +22,23 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Objects;
 import java.util.ResourceBundle;
+
+import javafx.animation.PauseTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+import javafx.util.Duration;
+import org.bson.Document;
+import org.mahj.feelBitLogin.UserAccount;
 
 public class CreateAccountController {
 
@@ -57,24 +64,21 @@ public class CreateAccountController {
     private AnchorPane displayPane;
 
     @FXML
+    private Label popUpLabel;
+
+    @FXML
     void initialize() {
         assert createAccLogo != null : "fx:id=\"createAccLogo\" was not injected: check your FXML file 'CreateAccount.fxml'.";
         assert createAccountBtn != null : "fx:id=\"createAccountBtn\" was not injected: check your FXML file 'CreateAccount.fxml'.";
         assert crtAccPassword != null : "fx:id=\"crtAccPassword\" was not injected: check your FXML file 'CreateAccount.fxml'.";
         assert crtAccUsername != null : "fx:id=\"crtAccUsername\" was not injected: check your FXML file 'CreateAccount.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'CreateAccount.fxml'.";
+        assert popUpLabel != null : "fx:id=\"popupLabel\" was not injected: check your FXML file 'CreateAccount.fxml'.";
 
 //        createAccountBtn.setOnAction(event -> handleCreateAccount());
         initEventHandlers();
 
     }
-
-
-
-
-//
-
-
 
 //    private void handleCreateAccount() {
 //        String username = crtAccUsername.getText();
@@ -109,8 +113,35 @@ public class CreateAccountController {
 
     public void initEventHandlers() {
         createAccountBtn.setOnAction(event -> {
-            navigateTo("/MainInterface.fxml");
-            loadSection("/MainInterface.fxl");
+            UserAccount userDatabase = new UserAccount();
+            String usernameInput = crtAccUsername.getText().strip();
+            String passwordInput = crtAccPassword.getText().strip();
+
+            Document query = new Document("username", usernameInput);
+            Document existingUser = userDatabase.getUserCollection().find(query).first();
+
+            if (existingUser != null) {
+                crtAccUsername.clear();
+                crtAccPassword.clear();
+                popUpLabel.setTextFill(Color.RED);
+                popUpLabel.setText("Username already exists. Please choose a different username.");
+            } else {
+                Document newUser = new Document()
+                        .append("username", usernameInput)
+                        .append("password", passwordInput);  // In production, hash the password
+
+                // Insert the new user into the database
+                userDatabase.getUserCollection().insertOne(newUser);
+
+                // Navigate to login page
+                popUpLabel.setText("Create account successfully. Proceeding to login page...");
+                PauseTransition delay = new PauseTransition(Duration.seconds(1));
+                delay.setOnFinished(e -> {
+                    navigateTo("/Login.fxml");
+                    loadSection("/Login.fxml");
+                });
+                delay.play();
+            }
         });
     }
 

@@ -33,14 +33,38 @@ import static org.mahj.feelBitMoodTracking.LogFile.*;
 public class UserLog implements Serializable {
     @Serial
     private static final long serialVersionUID = 1L;
-    private int logId;
+    private String logId;
     private LocalDateTime date;
     private MoodEntry moodEntry;
     private JournalEntry journalEntry;
     private TriggerEntry triggerEntry;
     private Suggestion suggestion;
 
-    public UserLog(int logId, MoodEntry moodEntry, JournalEntry journalEntry, TriggerEntry triggerEntry,
+    public String getLogId() {
+        return logId;
+    }
+
+    public LocalDateTime getDate() {
+        return date;
+    }
+
+    public MoodEntry getMoodEntry() {
+        return moodEntry;
+    }
+
+    public JournalEntry getJournalEntry() {
+        return journalEntry;
+    }
+
+    public TriggerEntry getTriggerEntry() {
+        return triggerEntry;
+    }
+
+    public Suggestion getSuggestion() {
+        return suggestion;
+    }
+
+    public UserLog(String logId, MoodEntry moodEntry, JournalEntry journalEntry, TriggerEntry triggerEntry,
                    Suggestion suggestion) {
         this.date = LocalDateTime.now();
         this.logId = logId;

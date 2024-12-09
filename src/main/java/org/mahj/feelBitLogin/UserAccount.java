@@ -55,6 +55,10 @@ public class UserAccount {
      */
     private final MongoCollection<Document> userCollection;
 
+    public MongoCollection<Document> getUserCollection() {
+        return userCollection;
+    }
+
     /**
      * Constructs a {@code UserAccount} instance and initializes the connection
      * to the MongoDB collection "users".
