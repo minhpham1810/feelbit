@@ -31,14 +31,14 @@ import java.util.Objects;
 public class Helper {
 
     @FXML
-    private static AnchorPane displayPane;
+    private AnchorPane displayPane;
 
     /**
      * Helper function to help move from one page to another.
      *
      * @param fxmlFile - The fxml file parsed.
      */
-    public static void navigateTo(String fxmlFile) {
+    public void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(Helper.class.getResource(fxmlFile)));
             Stage stage = (Stage) displayPane.getScene().getWindow();
@@ -53,7 +53,7 @@ public class Helper {
      *
      * @param fxmlFile -parsed fxml file
      */
-    public static void loadSection(String fxmlFile) {
+    public void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(Helper.class.getResource(fxmlFile));
             AnchorPane newSection = loader.load();  // Load the section FXML

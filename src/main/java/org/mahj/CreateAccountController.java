@@ -70,6 +70,8 @@ public class CreateAccountController {
     @FXML
     private Label popUpLabel;
 
+    private Helper helper = new Helper();
+
     @FXML
     void initialize() {
         assert createAccLogo != null : "fx:id=\"createAccLogo\" was not injected: check your FXML file 'CreateAccount.fxml'.";
@@ -113,8 +115,8 @@ public class CreateAccountController {
                 popUpLabel.setText("Create account successfully. Proceeding to login page...");
                 PauseTransition delay = new PauseTransition(Duration.seconds(1));
                 delay.setOnFinished(e -> {
-                Helper.navigateTo("/Login.fxml");
-                Helper.loadSection("/Login.fxml");
+                    helper.navigateTo("/Login.fxml");
+                    helper.loadSection("/Login.fxml");
 //                    navigateTo("/Login.fxml");
 //                    loadSection("/Login.fxml");
                 });

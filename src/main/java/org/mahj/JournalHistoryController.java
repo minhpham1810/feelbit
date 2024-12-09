@@ -42,6 +42,8 @@ public class JournalHistoryController {
     @FXML
     private AnchorPane displayPane;
 
+    private Helper helper = new Helper();
+
 
 
     @FXML
