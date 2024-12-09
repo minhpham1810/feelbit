@@ -42,7 +42,7 @@ public class JournalHistoryController {
     @FXML
     private AnchorPane displayPane;
 
-    private Helper helper = new Helper();
+    private Helper helper;
 
 
 
@@ -53,6 +53,9 @@ public class JournalHistoryController {
         assert journalComboBox != null : "fx:id=\"journalComboBox\" was not injected: check your FXML file 'Journal History.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'Journal History.fxml'.";
 
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
+
         initEventHandlers();
 
     }
@@ -62,8 +65,8 @@ public class JournalHistoryController {
      */
     private void initEventHandlers() {
         backBtn.setOnAction(event -> {
-            Helper.navigateTo("/MainInterface.fxml");
-            Helper.loadSection("/MainInterface.fxml");
+            helper.navigateTo("/MainInterface.fxml");
+            helper.loadSection("/MainInterface.fxml");
 //            navigateTo("/MainInterface.fxml");
 //            loadSection("/MainInterface.fxml");
         });

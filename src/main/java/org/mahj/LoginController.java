@@ -71,6 +71,8 @@ public class LoginController {
     @FXML
     private Label popUpLabel;
 
+    private Helper helper;
+
     @FXML
     void initialize() {
         assert createNewAccount != null : "fx:id=\"createNewAccount\" was not injected: check your FXML file 'Login.fxml'.";
@@ -80,6 +82,9 @@ public class LoginController {
         assert passwordInput != null : "fx:id=\"passwordInput\" was not injected: check your FXML file 'Login.fxml'.";
         assert usernameInput != null : "fx:id=\"usernameInput\" was not injected: check your FXML file 'Login.fxml'.";
         assert popUpLabel != null : "fx:id=\"popUpLabel\" was not injected: check your FXML file 'Login.fxml'.";
+
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
 
         initEventHandlers();
 
@@ -112,8 +117,8 @@ public class LoginController {
         });
 
         createNewAccount.setOnAction(actionEvent -> {
-            Helper.navigateTo("/CreateAccount.fxml");
-            Helper.loadSection("/CreateAccount.fxml");
+            helper.navigateTo("/CreateAccount.fxml");
+            helper.loadSection("/CreateAccount.fxml");
 //            navigateTo("/CreateAccount.fxml");
 //            loadSection("/CreateAccount.fxml");
         });
@@ -142,8 +147,8 @@ public class LoginController {
             PauseTransition delay = new PauseTransition(Duration.seconds(1));
 
             delay.setOnFinished(e -> {
-                Helper.navigateTo("/MainInterface.fxml");
-                Helper.loadSection("/MainInterface.fxml");
+                helper.navigateTo("/MainInterface.fxml");
+                helper.loadSection("/MainInterface.fxml");
 //                navigateTo("/MainInterface.fxml");
 //                loadSection("/MainInterface.fxml");
             });

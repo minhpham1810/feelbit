@@ -61,6 +61,8 @@ public class MoodSuggestionHubController {
     @FXML
     private AnchorPane displayPane;
 
+    private Helper helper;
+
 
     @FXML
     void initialize() throws InstantiationException, IllegalAccessException {
@@ -70,6 +72,10 @@ public class MoodSuggestionHubController {
         assert EntryLabel != null : "fx:id=\"EntryLabel\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert SuggestionDisplay != null : "fx:id=\"SuggestionDisplay\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert SuggestionLabel != null : "fx:id=\"SuggestionLabel\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
+
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
+
         initEventHandlers();
         SuggestionDisplay.setText(LogEmotionController.suggestionDisplay);
         SuggestionDisplay.setEditable(false);
@@ -80,8 +86,8 @@ public class MoodSuggestionHubController {
 
     private void initEventHandlers() {
         backToHomepageBtn.setOnAction(event -> {
-            Helper.navigateTo("/MainInterface.fxml");
-            Helper.loadSection("/MainInterface.fxml");
+            helper.navigateTo("/MainInterface.fxml");
+            helper.loadSection("/MainInterface.fxml");
 //            navigateTo("/MainInterface.fxml");
 //            loadSection("/MainInterface.fxml");
 

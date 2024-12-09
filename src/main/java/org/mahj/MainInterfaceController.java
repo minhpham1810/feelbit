@@ -46,6 +46,8 @@ public class MainInterfaceController {
     @FXML
     private AnchorPane displayPane;
 
+    private Helper helper;
+
     @FXML
     void initialize() {
         assert FeelBitLogo != null : "fx:id=\"FeelBitLogo\" was not injected: check your FXML file 'MainInterface.fxml'.";
@@ -56,6 +58,9 @@ public class MainInterfaceController {
         assert WelcomeBanner != null : "fx:id=\"WelcomeBanner\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'MainInterface.fxml'.";
 
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
+
         initEventHandlers();
         addHoverEffects();
     }
@@ -65,20 +70,20 @@ public class MainInterfaceController {
      */
     public void initEventHandlers() {
         this.LogMoodButton.setOnAction(event -> {
-            Helper.navigateTo("/LogEmotion.fxml");
-            Helper.loadSection("/LogEmotion.fxml");
+            helper.navigateTo("/LogEmotion.fxml");
+            helper.loadSection("/LogEmotion.fxml");
 //            navigateTo("/LogEmotion.fxml");
 //            loadSection("/LogEmotion.fxml");
         });
         this.ViewJournalEntryButton.setOnAction(event -> {
-            Helper.navigateTo("/Journal History.fxml");
-            Helper.loadSection("/Journal History.fxml");
+            helper.navigateTo("/Journal History.fxml");
+            helper.loadSection("/Journal History.fxml");
 //            navigateTo("/Journal History.fxml");
 //            loadSection("/Journal History.fxml");
         });
         this.ViewStatGraphButton.setOnAction(event -> {
-            Helper.navigateTo("/MoodStats.fxml");
-            Helper.navigateTo("/MoodStats.fxml");
+            helper.navigateTo("/MoodStats.fxml");
+            helper.navigateTo("/MoodStats.fxml");
 //            navigateTo("/MoodStats.fxml");
 //            loadSection("/MoodStats.fxml");
         });

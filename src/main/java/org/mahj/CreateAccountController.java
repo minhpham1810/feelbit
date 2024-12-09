@@ -70,7 +70,7 @@ public class CreateAccountController {
     @FXML
     private Label popUpLabel;
 
-    private Helper helper = new Helper();
+    private Helper helper;
 
     @FXML
     void initialize() {
@@ -80,6 +80,9 @@ public class CreateAccountController {
         assert crtAccUsername != null : "fx:id=\"crtAccUsername\" was not injected: check your FXML file 'CreateAccount.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'CreateAccount.fxml'.";
         assert popUpLabel != null : "fx:id=\"popupLabel\" was not injected: check your FXML file 'CreateAccount.fxml'.";
+
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
 
         initEventHandlers();
 

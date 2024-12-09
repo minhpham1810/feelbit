@@ -84,6 +84,8 @@ public class LogEmotionController {
     @FXML
     private Button backBtn;
 
+    private Helper helper;
+
     @FXML
     void initialize() {
         assert angryBtn != null : "fx:id=\"angryBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
@@ -101,6 +103,9 @@ public class LogEmotionController {
 
 
         this.triggerChoiceBox.getItems().addAll("<TRIGGER>  ","WORK", "SCHOOL", "SOCIAL", "LOVE", "FAMILY", "CUSTOM");
+
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
 
         initEventHandlers();
 
@@ -143,8 +148,8 @@ public class LogEmotionController {
 
         // Back button to go back to the main interface
         this.backBtn.setOnAction(event -> {
-            Helper.navigateTo("/MainInterface.fxml");
-            Helper.loadSection("/MainInterface.fxml");
+            helper.navigateTo("/MainInterface.fxml");
+            helper.loadSection("/MainInterface.fxml");
 //            navigateTo("/MainInterface.fxml");
 //            loadSection("/MainInterface.fxml");
         });
@@ -175,8 +180,8 @@ public class LogEmotionController {
             System.out.println(currentLog);
 
             // Move to MoodSuggestionHub to view suggestion
-            Helper.navigateTo("/MoodSuggestionHub.fxml");
-            Helper.loadSection("/MoodSuggestionHub.fxml");
+            helper.navigateTo("/MoodSuggestionHub.fxml");
+            helper.loadSection("/MoodSuggestionHub.fxml");
 //            navigateTo("/MoodSuggestionHub.fxml");
 //            loadSection("/MoodSuggestionHub.fxml");
         });
