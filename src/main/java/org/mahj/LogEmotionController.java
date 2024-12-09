@@ -119,21 +119,6 @@ public class LogEmotionController {
     public static String suggestionDisplay;
 
     /**
-     * Helper function to help move from one page to another.
-     *
-     * @param fxmlFile - The fxml file parsed.
-     */
-    private void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /**
      * Retrieve the string representation of the journal entry
      *
      * @return -journalDisplay
@@ -158,8 +143,10 @@ public class LogEmotionController {
 
         // Back button to go back to the main interface
         this.backBtn.setOnAction(event -> {
-            navigateTo("/MainInterface.fxml");
-            loadSection("/MainInterface.fxml");
+            Helper.navigateTo("/MainInterface.fxml");
+            Helper.loadSection("/MainInterface.fxml");
+//            navigateTo("/MainInterface.fxml");
+//            loadSection("/MainInterface.fxml");
         });
 
         // Event handler for submit button
@@ -188,8 +175,10 @@ public class LogEmotionController {
             System.out.println(currentLog);
 
             // Move to MoodSuggestionHub to view suggestion
-            navigateTo("/MoodSuggestionHub.fxml");
-            loadSection("/MoodSuggestionHub.fxml");
+            Helper.navigateTo("/MoodSuggestionHub.fxml");
+            Helper.loadSection("/MoodSuggestionHub.fxml");
+//            navigateTo("/MoodSuggestionHub.fxml");
+//            loadSection("/MoodSuggestionHub.fxml");
         });
 
         // Set up toggle group for emoji selection
@@ -246,21 +235,6 @@ public class LogEmotionController {
                 trigger.setTrigger(Trigger.FAMILY);
         }
         return trigger;
-    }
-
-    /**
-     * Utility method to load a section into the content area
-     *
-     * @param fxmlFile - parsed fxml file
-     */
-    private void loadSection(String fxmlFile) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();  // Load the section FXML
-            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     /**

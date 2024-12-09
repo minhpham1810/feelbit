@@ -39,6 +39,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import org.bson.Document;
 import org.mahj.feelBitLogin.UserAccount;
+import org.mahj.Helper.*;
 
 /**
  * Class that handles all the controllers to create an account.
@@ -112,8 +113,10 @@ public class CreateAccountController {
                 popUpLabel.setText("Create account successfully. Proceeding to login page...");
                 PauseTransition delay = new PauseTransition(Duration.seconds(1));
                 delay.setOnFinished(e -> {
-                    navigateTo("/Login.fxml");
-                    loadSection("/Login.fxml");
+                Helper.navigateTo("/Login.fxml");
+                Helper.loadSection("/Login.fxml");
+//                    navigateTo("/Login.fxml");
+//                    loadSection("/Login.fxml");
                 });
                 delay.play();
             }

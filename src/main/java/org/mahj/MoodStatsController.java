@@ -114,8 +114,10 @@ public class MoodStatsController {
     }
     private void initEventHandlers() {
         backBtn.setOnAction(event -> {
-            navigateTo("/MainInterface.fxml");
-            loadSection("/MainInterface.fxml");
+            Helper.navigateTo("/MainInterface.fxml");
+            Helper.navigateTo("/MainInterface.fxml");
+//            navigateTo("/MainInterface.fxml");
+//            loadSection("/MainInterface.fxml");
         });
     }
 

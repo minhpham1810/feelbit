@@ -88,35 +88,7 @@ public class LoginController {
     /** the userId for every user */
     public static String userObjectId;
 
-    /**
-     * Helper function to help move from one page to another.
-     *
-     * @param fxmlFile - The fxml file parsed.
-     */
-    public void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 
-    /**
-     * Utility method to load a section into the content area
-     *
-     * @param fxmlFile -parsed fxml file
-     */
-    public void loadSection(String fxmlFile) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();  // Load the section FXML
-            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 
     /**
      * Implement the functionality of the login button and
@@ -140,8 +112,10 @@ public class LoginController {
         });
 
         createNewAccount.setOnAction(actionEvent -> {
-            navigateTo("/CreateAccount.fxml");
-            loadSection("/CreateAccount.fxml");
+            Helper.navigateTo("/CreateAccount.fxml");
+            Helper.loadSection("/CreateAccount.fxml");
+//            navigateTo("/CreateAccount.fxml");
+//            loadSection("/CreateAccount.fxml");
         });
 
 
@@ -168,8 +142,10 @@ public class LoginController {
             PauseTransition delay = new PauseTransition(Duration.seconds(1));
 
             delay.setOnFinished(e -> {
-                navigateTo("/MainInterface.fxml");
-                loadSection("/MainInterface.fxml");
+                Helper.navigateTo("/MainInterface.fxml");
+                Helper.loadSection("/MainInterface.fxml");
+//                navigateTo("/MainInterface.fxml");
+//                loadSection("/MainInterface.fxml");
             });
             delay.play();
 

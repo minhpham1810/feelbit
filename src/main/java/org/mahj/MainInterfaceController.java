@@ -61,50 +61,26 @@ public class MainInterfaceController {
     }
 
     /**
-     * Helper function to help move from one page to another.
-     *
-     * @param fxmlFile - The fxml file parsed.
-     */
-    private void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * Utility method to load a section into the content area
-     *
-     * @param fxmlFile -parsed fxml file
-     */
-    private void loadSection(String fxmlFile) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();  // Load the section FXML
-            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    /**
      * Implement the buttons in the Homepage.
      */
     public void initEventHandlers() {
         this.LogMoodButton.setOnAction(event -> {
-            navigateTo("/LogEmotion.fxml");
-            loadSection("/LogEmotion.fxml");
+            Helper.navigateTo("/LogEmotion.fxml");
+            Helper.loadSection("/LogEmotion.fxml");
+//            navigateTo("/LogEmotion.fxml");
+//            loadSection("/LogEmotion.fxml");
         });
         this.ViewJournalEntryButton.setOnAction(event -> {
-            navigateTo("/Journal History.fxml");
-            loadSection("/Journal History.fxml");
+            Helper.navigateTo("/Journal History.fxml");
+            Helper.loadSection("/Journal History.fxml");
+//            navigateTo("/Journal History.fxml");
+//            loadSection("/Journal History.fxml");
         });
         this.ViewStatGraphButton.setOnAction(event -> {
-            navigateTo("/MoodStats.fxml");
-            loadSection("/MoodStats.fxml");
+            Helper.navigateTo("/MoodStats.fxml");
+            Helper.navigateTo("/MoodStats.fxml");
+//            navigateTo("/MoodStats.fxml");
+//            loadSection("/MoodStats.fxml");
         });
     }
 

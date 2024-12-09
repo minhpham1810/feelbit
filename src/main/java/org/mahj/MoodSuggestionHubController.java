@@ -80,29 +80,11 @@ public class MoodSuggestionHubController {
 
     private void initEventHandlers() {
         backToHomepageBtn.setOnAction(event -> {
-            navigateTo("/MainInterface.fxml");
-            loadSection("/MainInterface.fxml");
+            Helper.navigateTo("/MainInterface.fxml");
+            Helper.loadSection("/MainInterface.fxml");
+//            navigateTo("/MainInterface.fxml");
+//            loadSection("/MainInterface.fxml");
 
         });
-    }
-
-    private void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    // Utility method to load a section into the content area
-    private void loadSection(String fxmlFile) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();  // Load the section FXML
-            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 }
