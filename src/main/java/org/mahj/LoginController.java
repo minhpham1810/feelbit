@@ -39,9 +39,6 @@ import org.mahj.feelBitLogin.UserAccount;
 import org.bson.Document;
 import com.mongodb.client.model.Filters;
 
-/**
- * Class that is used to implement the controllers in the login page.
- */
 public class LoginController {
 
     @FXML
@@ -71,6 +68,8 @@ public class LoginController {
     @FXML
     private Label popUpLabel;
 
+    public static String userObjectId;
+
     @FXML
     void initialize() {
         assert createNewAccount != null : "fx:id=\"createNewAccount\" was not injected: check your FXML file 'Login.fxml'.";
@@ -82,17 +81,9 @@ public class LoginController {
         assert popUpLabel != null : "fx:id=\"popUpLabel\" was not injected: check your FXML file 'Login.fxml'.";
 
         initEventHandlers();
-
+        addButtonHoverEffects();
     }
 
-    /** the userId for every user */
-    public static String userObjectId;
-
-    /**
-     * Helper function to help move from one page to another.
-     *
-     * @param fxmlFile - The fxml file parsed.
-     */
     public void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
@@ -103,82 +94,62 @@ public class LoginController {
         }
     }
 
-    /**
-     * Utility method to load a section into the content area
-     *
-     * @param fxmlFile -parsed fxml file
-     */
     public void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();  // Load the section FXML
-            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
+            AnchorPane newSection = loader.load();
+            displayPane.getChildren().setAll(newSection);
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    /**
-     * Implement the functionality of the login button and
-     * inputting login credentials.
-     */
     public void initEventHandlers() {
         loginBtn.setOnAction(event -> {
-            // New UserAccount instance to access an existing accounts database
             UserAccount userDatabase = new UserAccount();
-
-            // Retrieve user input for username and password
             String username = usernameInput.getText().strip();
             String password = passwordInput.getText().strip();
-
-            // Check credentials
             Document user = userDatabase.getUserCollection().find(Filters.eq("username", username)).first();
 
-            // Successful case: redirecting user to the app
-            redirectUser(user, password, username, userDatabase);
+            if (user != null && user.getString("password").equals(password)) {
+                Document query = new Document("username", username).append("password", password);
+                Document userDoc = userDatabase.getUserCollection().find(query).first();
+                if (userDoc != null) {
+                    ObjectId objectId = userDoc.getObjectId("_id");
+                    userObjectId = objectId.toHexString();
+                }
 
+                popUpLabel.setText("Login successful! Redirecting...");
+                PauseTransition delay = new PauseTransition(Duration.seconds(1));
+                delay.setOnFinished(e -> {
+                    navigateTo("/MainInterface.fxml");
+                    loadSection("/MainInterface.fxml");
+                });
+                delay.play();
+            } else {
+                usernameInput.clear();
+                passwordInput.clear();
+                popUpLabel.setTextFill(Color.RED);
+                popUpLabel.setText("Incorrect username or password! Please try again.");
+            }
         });
 
         createNewAccount.setOnAction(actionEvent -> {
             navigateTo("/CreateAccount.fxml");
             loadSection("/CreateAccount.fxml");
         });
-
-
     }
 
-    /**
-     * Redirecting the user to the homepage after a successful login.
-     * @param user - Registered user in the database
-     * @param password - user's password
-     * @param username - user's registered username
-     * @param userDatabase - storage for login credentials.
-     */
-    private void redirectUser(Document user, String password, String username, UserAccount userDatabase) {
-        if (user != null && user.getString("password").equals(password)) { // Check for info's existence in database
-            Document query = new Document("username", username).append("password", password);
-            Document userDoc = userDatabase.getUserCollection().find(query).first(); // Find the first matching document
-            if (userDoc != null) {
-                // Retrieve the ObjectId
-                ObjectId objectId = userDoc.getObjectId("_id");
-                userObjectId = objectId.toHexString();
-            }
-            // navigate to homepage
-            popUpLabel.setText("Login successful! Redirecting...");
-            PauseTransition delay = new PauseTransition(Duration.seconds(1));
+    private void addButtonHoverEffects() {
+        String defaultStyle = "-fx-background-color: #7F8281; -fx-background-radius: 20px; -fx-text-fill: #eee7e7;";
+        String hoverStyle = "-fx-background-color: #5A5D5C; -fx-background-radius: 20px; -fx-text-fill: #ffffff;";
+        String pressedStyle = "-fx-background-color: #4A4C4B; -fx-background-radius: 20px; -fx-text-fill: #cccccc;";
 
-            delay.setOnFinished(e -> {
-                navigateTo("/MainInterface.fxml");
-                loadSection("/MainInterface.fxml");
-            });
-            delay.play();
+        loginBtn.setStyle(defaultStyle);
 
-        } else { // Unsuccessful case: prompts user to log in again
-            usernameInput.clear();
-            passwordInput.clear();
-            popUpLabel.setTextFill(Color.RED);
-            popUpLabel.setText("Incorrect username or password! Please try again.");
-        }
+        loginBtn.setOnMouseEntered(event -> loginBtn.setStyle(hoverStyle));
+        loginBtn.setOnMouseExited(event -> loginBtn.setStyle(defaultStyle));
+        loginBtn.setOnMousePressed(event -> loginBtn.setStyle(pressedStyle));
+        loginBtn.setOnMouseReleased(event -> loginBtn.setStyle(hoverStyle));
     }
 }
-
