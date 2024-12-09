@@ -111,7 +111,7 @@ public class LoginController {
             String password = passwordInput.getText().strip();
             Document user = userDatabase.getUserCollection().find(Filters.eq("username", username)).first();
 
-            if (user != null && user.getString("password").equals(password)) {
+            if (!username.isEmpty() && user != null && user.getString("password").equals(password)) {
                 Document query = new Document("username", username).append("password", password);
                 Document userDoc = userDatabase.getUserCollection().find(query).first();
                 if (userDoc != null) {
