@@ -37,6 +37,10 @@ import org.bson.Document;
 import org.mahj.feelBitLogin.MongoDBConnect;
 import org.mahj.feelBitMoodTracking.*;
 
+/**
+ * Class used to handle the logic of logging an emotion
+ * in the logEmotion page.
+ */
 public class LogEmotionController {
     @FXML
     private AnchorPane displayPane;
@@ -102,26 +106,23 @@ public class LogEmotionController {
 
     }
 
-    /**
-     * Store current user log
-     */
+    /** Store current user log */
     public UserLog currentLog;
 
-    /**
-     * Store selected emoji
-     */
+    /** Store selected emoji */
     public MoodEntry emoji;
 
-    /**
-     * Journal entry to be displayed in MoodSuggestionHub
-     */
+    /** Journal entry to be displayed in MoodSuggestionHub */
     public static String journalDisplay;
 
-    /**
-     * Suggestion to be displayed in MoodSuggestionHub
-     */
+    /** Suggestion to be displayed in MoodSuggestionHub */
     public static String suggestionDisplay;
 
+    /**
+     * Helper function to help move from one page to another.
+     *
+     * @param fxmlFile - The fxml file parsed.
+     */
     private void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
@@ -132,14 +133,27 @@ public class LogEmotionController {
         }
     }
 
+    /**
+     * Retrieve the string representation of the journal entry
+     *
+     * @return -journalDisplay
+     */
     public String getJournalDisplay() {
         return journalDisplay;
     }
 
+    /**
+     * Retrieve the string representation of the suggestion entry
+     *
+     * @return - suggestionDisplay
+     */
     public String getSuggestionDisplay() {
         return suggestionDisplay;
     }
 
+    /**
+     * Implements the logic that happens when a button is clicked.
+     */
     public void initEventHandlers() {
 
         // Back button to go back to the main interface
@@ -156,20 +170,7 @@ public class LogEmotionController {
             JournalEntry journalEntry = new JournalEntry(inputText);
 
             // store trigger selection
-            String selectedTrigger = triggerChoiceBox.getValue();
-            TriggerEntry trigger = new TriggerEntry();
-            switch (selectedTrigger) {
-                case "WORK":
-                    trigger.setTrigger(Trigger.WORK);
-                case "SCHOOL":
-                    trigger.setTrigger(Trigger.SCHOOL);
-                case "SOCIAL":
-                    trigger.setTrigger(Trigger.SOCIAL);
-                case "LOVE":
-                    trigger.setTrigger(Trigger.LOVE);
-                case "FAMILY":
-                    trigger.setTrigger(Trigger.FAMILY);
-            }
+            TriggerEntry trigger = storeTriggerSelection();
 
             // Generate suggestion
             Suggestion suggestion = new Suggestion();
@@ -225,7 +226,33 @@ public class LogEmotionController {
         });
     }
 
-    // Utility method to load a section into the content area
+    /**
+     * Select a trigger from trigger options
+     * @return - selected trigger
+     */
+    private TriggerEntry storeTriggerSelection() {
+        String selectedTrigger = triggerChoiceBox.getValue();
+        TriggerEntry trigger = new TriggerEntry();
+        switch (selectedTrigger) {
+            case "WORK":
+                trigger.setTrigger(Trigger.WORK);
+            case "SCHOOL":
+                trigger.setTrigger(Trigger.SCHOOL);
+            case "SOCIAL":
+                trigger.setTrigger(Trigger.SOCIAL);
+            case "LOVE":
+                trigger.setTrigger(Trigger.LOVE);
+            case "FAMILY":
+                trigger.setTrigger(Trigger.FAMILY);
+        }
+        return trigger;
+    }
+
+    /**
+     * Utility method to load a section into the content area
+     *
+     * @param fxmlFile - parsed fxml file
+     */
     private void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
@@ -236,6 +263,12 @@ public class LogEmotionController {
         }
     }
 
+    /**
+     * Compile all user information in a BSON file that can be stored in the database.
+     *
+     * @param userLog - File that contains all user information
+     * @return - userLog BSON file.
+     */
     public Document convertUserLogToDocument(UserLog userLog) {
         Document doc = new Document();
         doc.append("logId", userLog.getLogId());

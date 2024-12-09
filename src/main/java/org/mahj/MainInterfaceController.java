@@ -13,6 +13,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
+/**
+ * Class to implement the controllers in the Homepage
+ * class for feelBit app.
+ */
 public class MainInterfaceController {
 
     @FXML
@@ -56,6 +60,11 @@ public class MainInterfaceController {
         addHoverEffects();
     }
 
+    /**
+     * Helper function to help move from one page to another.
+     *
+     * @param fxmlFile - The fxml file parsed.
+     */
     private void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
@@ -66,7 +75,11 @@ public class MainInterfaceController {
         }
     }
 
-    // Utility method to load a section into the content area
+    /**
+     * Utility method to load a section into the content area
+     *
+     * @param fxmlFile -parsed fxml file
+     */
     private void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
@@ -77,6 +90,9 @@ public class MainInterfaceController {
         }
     }
 
+    /**
+     * Implement the buttons in the Homepage.
+     */
     public void initEventHandlers() {
         this.LogMoodButton.setOnAction(event -> {
             navigateTo("/LogEmotion.fxml");
@@ -92,12 +108,20 @@ public class MainInterfaceController {
         });
     }
 
+    /**
+     * Add effects on the buttons so that they display
+     * a different color when hovered over.
+     */
     private void addHoverEffects() {
         applyHoverEffect(LogMoodButton);
         applyHoverEffect(ViewJournalEntryButton);
         applyHoverEffect(ViewStatGraphButton);
     }
 
+    /**
+     * CSS style for hover effect.
+     * @param button -required button
+     */
     private void applyHoverEffect(Button button) {
         // Default and hover styles with all necessary attributes
         String defaultStyle = "-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;";

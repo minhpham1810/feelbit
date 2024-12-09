@@ -39,6 +39,9 @@ import org.mahj.feelBitLogin.UserAccount;
 import org.bson.Document;
 import com.mongodb.client.model.Filters;
 
+/**
+ * Class that is used to implement the controllers in the login page.
+ */
 public class LoginController {
 
     @FXML
@@ -82,8 +85,14 @@ public class LoginController {
 
     }
 
+    /** the userId for every user */
     public static String userObjectId;
 
+    /**
+     * Helper function to help move from one page to another.
+     *
+     * @param fxmlFile - The fxml file parsed.
+     */
     public void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
@@ -94,7 +103,11 @@ public class LoginController {
         }
     }
 
-    // Utility method to load a section into the content area
+    /**
+     * Utility method to load a section into the content area
+     *
+     * @param fxmlFile -parsed fxml file
+     */
     public void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
@@ -105,6 +118,10 @@ public class LoginController {
         }
     }
 
+    /**
+     * Implement the functionality of the login button and
+     * inputting login credentials.
+     */
     public void initEventHandlers() {
         loginBtn.setOnAction(event -> {
             // New UserAccount instance to access an existing accounts database
@@ -118,30 +135,7 @@ public class LoginController {
             Document user = userDatabase.getUserCollection().find(Filters.eq("username", username)).first();
 
             // Successful case: redirecting user to the app
-            if (user != null && user.getString("password").equals(password)) { // Check for info's existence in database
-                Document query = new Document("username", username).append("password", password);
-                Document userDoc = userDatabase.getUserCollection().find(query).first(); // Find the first matching document
-                if (userDoc != null) {
-                    // Retrieve the ObjectId
-                    ObjectId objectId = userDoc.getObjectId("_id");
-                    userObjectId = objectId.toHexString();
-                }
-                // navigate to homepage
-                popUpLabel.setText("Login successful! Redirecting...");
-                PauseTransition delay = new PauseTransition(Duration.seconds(1));
-
-                delay.setOnFinished(e -> {
-                    navigateTo("/MainInterface.fxml");
-                    loadSection("/MainInterface.fxml");
-                });
-                delay.play();
-
-            } else { // Unsuccessful case: prompts user to login again
-                usernameInput.clear();
-                passwordInput.clear();
-                popUpLabel.setTextFill(Color.RED);
-                popUpLabel.setText("Incorrect username or password! Please try again.");
-            }
+            redirectUser(user, password, username, userDatabase);
 
         });
 
@@ -153,7 +147,38 @@ public class LoginController {
 
     }
 
-    
+    /**
+     * Redirecting the user to the homepage after a successful login.
+     * @param user - Registered user in the database
+     * @param password - user's password
+     * @param username - user's registered username
+     * @param userDatabase - storage for login credentials.
+     */
+    private void redirectUser(Document user, String password, String username, UserAccount userDatabase) {
+        if (user != null && user.getString("password").equals(password)) { // Check for info's existence in database
+            Document query = new Document("username", username).append("password", password);
+            Document userDoc = userDatabase.getUserCollection().find(query).first(); // Find the first matching document
+            if (userDoc != null) {
+                // Retrieve the ObjectId
+                ObjectId objectId = userDoc.getObjectId("_id");
+                userObjectId = objectId.toHexString();
+            }
+            // navigate to homepage
+            popUpLabel.setText("Login successful! Redirecting...");
+            PauseTransition delay = new PauseTransition(Duration.seconds(1));
 
+            delay.setOnFinished(e -> {
+                navigateTo("/MainInterface.fxml");
+                loadSection("/MainInterface.fxml");
+            });
+            delay.play();
+
+        } else { // Unsuccessful case: prompts user to log in again
+            usernameInput.clear();
+            passwordInput.clear();
+            popUpLabel.setTextFill(Color.RED);
+            popUpLabel.setText("Incorrect username or password! Please try again.");
+        }
+    }
 }
 

@@ -19,6 +19,9 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
+/**
+ * Class to implement the controllers in the journal history page.
+ */
 public class JournalHistoryController {
 
     @FXML
@@ -51,6 +54,12 @@ public class JournalHistoryController {
         initEventHandlers();
 
     }
+
+    /**
+     * Helper function to help move from one page to another.
+     *
+     * @param fxmlFile - The fxml file parsed.
+     */
     private void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
@@ -61,7 +70,11 @@ public class JournalHistoryController {
         }
     }
 
-    // Utility method to load a section into the content area
+    /**
+     * Utility method to load a section into the content area
+     *
+     * @param fxmlFile
+     */
     private void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
@@ -72,6 +85,9 @@ public class JournalHistoryController {
         }
     }
 
+    /**
+     * Implements the back button to navigate back to the Home page.
+     */
     private void initEventHandlers() {
         backBtn.setOnAction(event -> {
             navigateTo("/MainInterface.fxml");

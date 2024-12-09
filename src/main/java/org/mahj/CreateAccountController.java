@@ -122,6 +122,7 @@ public class CreateAccountController {
 
     /**
      * Helper function to help move from one page to another.
+     *
      * @param fxmlFile - The fxml file parsed.
      */
     public void navigateTo(String fxmlFile) {
@@ -137,7 +138,7 @@ public class CreateAccountController {
     /**
      * Utility method to load a section into the content area
      *
-     * @param fxmlFile
+     * @param fxmlFile -parsed fxml file
      */
     public void loadSection(String fxmlFile) {
         try {
