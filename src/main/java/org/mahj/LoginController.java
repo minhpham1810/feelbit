@@ -38,6 +38,7 @@ import org.bson.types.ObjectId;
 import org.mahj.feelBitLogin.UserAccount;
 import org.bson.Document;
 import com.mongodb.client.model.Filters;
+import org.mahj.JournalHistoryController;
 
 public class LoginController {
 
@@ -68,8 +69,6 @@ public class LoginController {
     @FXML
     private Label popUpLabel;
 
-    public static String userObjectId;
-
     @FXML
     void initialize() {
         assert createNewAccount != null : "fx:id=\"createNewAccount\" was not injected: check your FXML file 'Login.fxml'.";
@@ -81,8 +80,10 @@ public class LoginController {
         assert popUpLabel != null : "fx:id=\"popUpLabel\" was not injected: check your FXML file 'Login.fxml'.";
 
         initEventHandlers();
-        addButtonHoverEffects();
+
     }
+
+    public static String userObjectId;
 
     public void navigateTo(String fxmlFile) {
         try {
@@ -94,11 +95,12 @@ public class LoginController {
         }
     }
 
+    // Utility method to load a section into the content area
     public void loadSection(String fxmlFile) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();
-            displayPane.getChildren().setAll(newSection);
+            AnchorPane newSection = loader.load();  // Load the section FXML
+            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -106,50 +108,56 @@ public class LoginController {
 
     public void initEventHandlers() {
         loginBtn.setOnAction(event -> {
+            // New UserAccount instance to access existing accounts database
             UserAccount userDatabase = new UserAccount();
+
+            // Retrieve user input for username and password
             String username = usernameInput.getText().strip();
             String password = passwordInput.getText().strip();
+
+            // Check credentials
             Document user = userDatabase.getUserCollection().find(Filters.eq("username", username)).first();
 
-            if (!username.isEmpty() && user != null && user.getString("password").equals(password)) {
+            // Successful case: redirecting user to the app
+            if (user != null && user.getString("password").equals(password)) { // Check for info's existence in database
                 Document query = new Document("username", username).append("password", password);
-                Document userDoc = userDatabase.getUserCollection().find(query).first();
+                Document userDoc = userDatabase.getUserCollection().find(query).first(); // Find the first matching document
                 if (userDoc != null) {
+                    // Retrieve the ObjectId
                     ObjectId objectId = userDoc.getObjectId("_id");
                     userObjectId = objectId.toHexString();
                 }
-
+                // navigate to homepage
                 popUpLabel.setText("Login successful! Redirecting...");
                 PauseTransition delay = new PauseTransition(Duration.seconds(1));
+                // In LoginController, after successful login
+
                 delay.setOnFinished(e -> {
                     navigateTo("/MainInterface.fxml");
                     loadSection("/MainInterface.fxml");
                 });
                 delay.play();
-            } else {
+
+
+
+            } else { // Unsuccessful case: prompts user to login again
                 usernameInput.clear();
                 passwordInput.clear();
                 popUpLabel.setTextFill(Color.RED);
                 popUpLabel.setText("Incorrect username or password! Please try again.");
             }
+
         });
 
         createNewAccount.setOnAction(actionEvent -> {
             navigateTo("/CreateAccount.fxml");
             loadSection("/CreateAccount.fxml");
         });
+
+
     }
 
-    private void addButtonHoverEffects() {
-        String defaultStyle = "-fx-background-color: #7F8281; -fx-background-radius: 20px; -fx-text-fill: #eee7e7;";
-        String hoverStyle = "-fx-background-color: #5A5D5C; -fx-background-radius: 20px; -fx-text-fill: #ffffff;";
-        String pressedStyle = "-fx-background-color: #4A4C4B; -fx-background-radius: 20px; -fx-text-fill: #cccccc;";
+    
 
-        loginBtn.setStyle(defaultStyle);
-
-        loginBtn.setOnMouseEntered(event -> loginBtn.setStyle(hoverStyle));
-        loginBtn.setOnMouseExited(event -> loginBtn.setStyle(defaultStyle));
-        loginBtn.setOnMousePressed(event -> loginBtn.setStyle(pressedStyle));
-        loginBtn.setOnMouseReleased(event -> loginBtn.setStyle(hoverStyle));
-    }
 }
+
