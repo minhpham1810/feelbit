@@ -1,21 +1,3 @@
-/* *****************************************  
-* CSCI 205 - Software Engineering and Design  
-* Fall 2024 
-* Instructor: Prof. Lily 
-* 
-* Name: MINH PHAM
-* Section: YOUR SECTION 
-* Date: 12/6/2024 
-* Time: 11:59 PM  
-*   
-* Project: csci205_final_project 
-* Package: org.mahj 
-* Class: MainInterfaceController 
-* 
-* Description:  
-*   
-* **************************************** 
-*/
 package org.mahj;
 
 import java.io.IOException;
@@ -69,7 +51,9 @@ public class MainInterfaceController {
         assert ViewStatGraphButton != null : "fx:id=\"ViewStatGraphButton\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert WelcomeBanner != null : "fx:id=\"WelcomeBanner\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'MainInterface.fxml'.";
+
         initEventHandlers();
+        addHoverEffects();
     }
 
     private void navigateTo(String fxmlFile) {
@@ -106,12 +90,26 @@ public class MainInterfaceController {
             navigateTo("/MoodStats.fxml");
             loadSection("/MoodStats.fxml");
         });
+    }
 
+    private void addHoverEffects() {
+        applyHoverEffect(LogMoodButton);
+        applyHoverEffect(ViewJournalEntryButton);
+        applyHoverEffect(ViewStatGraphButton);
+    }
 
-        }
+    private void applyHoverEffect(Button button) {
+        // Default and hover styles with all necessary attributes
+        String defaultStyle = "-fx-background-color: #93E1D8; -fx-text-fill: #223843; -fx-background-radius: 20px;";
+        String hoverStyle = "-fx-background-color: #d1e7dd; -fx-text-fill: #223843; -fx-background-radius: 20px;";
 
+        // Set default style
+        button.setStyle(defaultStyle);
 
+        // On hover
+        button.setOnMouseEntered(event -> button.setStyle(hoverStyle));
+
+        // On exit
+        button.setOnMouseExited(event -> button.setStyle(defaultStyle));
+    }
 }
-
-
-
