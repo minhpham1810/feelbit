@@ -18,15 +18,11 @@
  */
 package org.mahj.feelBitMoodTracking;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
-import java.util.Scanner;
-
 /**
  * Class representing a trigger event that causes a mood.
  * A trigger is associated with a category (e.g., work, family) and a timestamp.
  */
-public class TriggerEntry implements Serializable {
+public class TriggerEntry {
     /** Enum value for a trigger option */
     private Trigger trigger;  // Use Trigger (uppercase T)
 

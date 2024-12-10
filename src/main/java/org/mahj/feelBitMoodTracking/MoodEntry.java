@@ -18,15 +18,10 @@
  */
 package org.mahj.feelBitMoodTracking;
 
-import java.io.Serializable;
-
-
-
 /**
  * Class representing a mood entry in the system.
- * Contains information about the mood, the selected emoji, the trigger event, and an optional journal entry.
  */
-public class MoodEntry implements Serializable {
+public class MoodEntry {
 
     private Emoji emoji;
 
@@ -34,11 +29,7 @@ public class MoodEntry implements Serializable {
         this.emoji = emoji;
     }
 
-    /**
-     * Main method to interact with the user and record a mood entry.
-     * The user selects an emoji, a trigger, and optionally provides a journal entry.
-     *
-     */
+    /**Constructor */
     public MoodEntry () {
         this.emoji = null;
     }

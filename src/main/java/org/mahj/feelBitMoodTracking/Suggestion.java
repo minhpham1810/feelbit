@@ -21,7 +21,6 @@ package org.mahj.feelBitMoodTracking;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.io.Serializable;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
@@ -32,7 +31,7 @@ import com.google.gson.JsonParser;
 /**
  * The class that generates text in response of user's journal entry using Google Gemini API
  */
-public class Suggestion implements Serializable {
+public class Suggestion {
 
     /**
      * Our API key

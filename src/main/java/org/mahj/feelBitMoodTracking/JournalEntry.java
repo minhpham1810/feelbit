@@ -18,13 +18,11 @@
  */
 package org.mahj.feelBitMoodTracking;
 
-import java.io.Serializable;
-
 /**
  * Class representing a journal entry.
  * This class manages to create, viewing, and deleting journal entries.
  */
-public class JournalEntry implements Serializable {
+public class JournalEntry {
     private String content;
 
     /**
