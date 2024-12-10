@@ -40,6 +40,9 @@ public class MainInterfaceController {
     @FXML
     private AnchorPane displayPane;
 
+    @FXML
+    private Button logoutBtn;
+
     private Helper helper;
 
     @FXML
@@ -51,6 +54,7 @@ public class MainInterfaceController {
         assert ViewStatGraphButton != null : "fx:id=\"ViewStatGraphButton\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert WelcomeBanner != null : "fx:id=\"WelcomeBanner\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'MainInterface.fxml'.";
+        assert logoutBtn != null : "fx:id=\"logoutBtn\" was not injected: check your FXML file 'MainInterface.fxml'.";
 
         // Initialize Helper with the displayPane
         helper = new Helper(displayPane);
@@ -74,6 +78,11 @@ public class MainInterfaceController {
         this.ViewStatGraphButton.setOnAction(event -> {
             helper.navigateTo("/MoodStats.fxml");
             helper.loadSection("/MoodStats.fxml");
+        });
+        this.logoutBtn.setOnAction(event -> {
+            LoginController.userObjectId = null;
+            helper.navigateTo("/Login.fxml");
+            helper.loadSection("/Login.fxml");
         });
     }
 
