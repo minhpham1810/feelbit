@@ -28,13 +28,10 @@
          <Image url="@assets/logos/Main%20Int%20Icon%20-%20FeelBit.jpg" />
       </image>
    </ImageView>
-   <Button fx:id="logoutBtn" layoutX="281.0" mnemonicParsing="false" style="-fx-background-color: transparent;" AnchorPane.rightAnchor="0.39999999999997726" AnchorPane.topAnchor="0.0">
-      <graphic>
-         <ImageView fitWidth="28.0" preserveRatio="true">
-            <image>
-               <Image url="@assets/icons/logout.png" />
-            </image>
-         </ImageView>
-      </graphic>
-   </Button>
+   <Button fx:id="logoutBtn" layoutX="281.0" mnemonicParsing="false" style="-fx-background-color: transparent;" AnchorPane.rightAnchor="0.39999999999997726" AnchorPane.topAnchor="0.0" />
+   <ImageView fitWidth="28.0" layoutX="154.0" layoutY="558.0" preserveRatio="true">
+      <image>
+         <Image url="@assets/icons/logout.png" />
+      </image>
+   </ImageView>
 </AnchorPane>
