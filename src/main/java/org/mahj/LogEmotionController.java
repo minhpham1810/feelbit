@@ -19,10 +19,8 @@
 package org.mahj;
 
 import java.io.IOException;
-import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
-import java.util.ResourceBundle;
 
 import com.mongodb.client.MongoCollection;
 import javafx.fxml.FXML;
@@ -32,6 +30,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.control.ToggleButton;
 import javafx.stage.Stage;
 import org.bson.Document;
 import org.mahj.feelBitLogin.MongoDBConnect;
@@ -46,7 +45,7 @@ public class LogEmotionController {
     private TextArea journalTextArea;
 
     @FXML
-    private Button submitBtn;
+    private Button submitBtn, backBtn;
 
     @FXML
     private ComboBox<String> triggerChoiceBox;
@@ -55,56 +54,144 @@ public class LogEmotionController {
     private HBox emojiChoices;
 
     @FXML
-    private ToggleButton happyBtn;
-
-    @FXML
-    private ToggleButton sadBtn;
-
-    @FXML
-    private ToggleButton blehBtn;
-
-    @FXML
-    private ToggleButton confusedBtn;
-
-    @FXML
-    private ToggleButton angryBtn;
-
-    @FXML
-    private ToggleButton prayingBtn;
-
-    @FXML
-    private Button backBtn;
+    private ToggleButton happyBtn, sadBtn, blehBtn, confusedBtn, angryBtn, prayingBtn;
 
     public UserLog currentLog;
     public MoodEntry emoji;
     public static String journalDisplay;
     public static String suggestionDisplay;
 
+    /**
+     * Initializes the controller and sets up event handlers.
+     */
     @FXML
     void initialize() {
-        assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert journalTextArea != null : "fx:id=\"journalTextArea\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert submitBtn != null : "fx:id=\"submitBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert triggerChoiceBox != null : "fx:id=\"triggerChoiceBox\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert emojiChoices != null : "fx:id=\"emojiChoices\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert happyBtn != null : "fx:id=\"happyBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert sadBtn != null : "fx:id=\"sadBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert blehBtn != null : "fx:id=\"blehBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert confusedBtn != null : "fx:id=\"confusedBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert angryBtn != null : "fx:id=\"angryBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert prayingBtn != null : "fx:id=\"prayingBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-        assert backBtn != null : "fx:id=\"backBtn\" was not injected: check your FXML file 'LogEmotion.fxml'.";
-
-        this.triggerChoiceBox.getItems().addAll("<TRIGGER>", "WORK", "SCHOOL", "SOCIAL", "LOVE", "FAMILY", "CUSTOM");
-
-        initEventHandlers();
-        addEmojiPressEffects();
+        initializeTriggerChoices();
+        initializeToggleGroupWithEffects();
+        applyHoverEffects(submitBtn, "#93E1D8", "#7EC1B4", "#65A394");
+        applyHoverEffects(backBtn, "transparent", "#d0d0d0", "#c0c0c0");
+        initializeEventHandlers();
     }
 
-    public void initEventHandlers() {
-        this.backBtn.setOnAction(event -> navigateTo("/MainInterface.fxml"));
+    /**
+     * Populates the trigger choice box with predefined options.
+     */
+    private void initializeTriggerChoices() {
+        triggerChoiceBox.getItems().addAll("<TRIGGER>", "WORK", "SCHOOL", "SOCIAL", "LOVE", "FAMILY", "CUSTOM");
+    }
 
-        this.submitBtn.setOnAction(event -> {
+    /**
+     * Sets hover, press, and retain effects for emoji buttons.
+     */
+    private void initializeToggleGroupWithEffects() {
+        ToggleGroup group = new ToggleGroup();
+        ToggleButton[] toggleButtons = {happyBtn, sadBtn, blehBtn, confusedBtn, angryBtn, prayingBtn};
+
+        for (ToggleButton btn : toggleButtons) {
+            btn.setToggleGroup(group);
+            applyHoverAndSelectionEffects(btn, "transparent", "#d1e7dd", "#b8cfd1", "#7EC1B4");
+        }
+
+        group.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
+            if (oldValue != null) {
+                resetButtonStyle((ToggleButton) oldValue, "transparent");
+            }
+            if (newValue != null) {
+                emoji = new MoodEntry();
+                ToggleButton selectedButton = (ToggleButton) newValue;
+                switch (selectedButton.getId()) {
+                    case "happyBtn" -> emoji.setEmoji(Emoji.HAPPY);
+                    case "sadBtn" -> emoji.setEmoji(Emoji.SAD);
+                    case "blehBtn" -> emoji.setEmoji(Emoji.BLEH);
+                    case "confusedBtn" -> emoji.setEmoji(Emoji.CONFUSED);
+                    case "angryBtn" -> emoji.setEmoji(Emoji.ANGRY);
+                    case "prayingBtn" -> emoji.setEmoji(Emoji.GRATEFUL);
+                }
+                retainSelectedStyle(selectedButton, "#7EC1B4");
+            }
+        });
+    }
+
+    /**
+     * Sets hover, press, and retain styles for buttons or toggle buttons.
+     *
+     * @param button       The button to apply effects to.
+     * @param defaultColor The default background color.
+     * @param hoverColor   The background color on hover.
+     * @param pressColor   The background color on press.
+     * @param selectedColor The background color when selected.
+     */
+    private void applyHoverAndSelectionEffects(ToggleButton button, String defaultColor, String hoverColor, String pressColor, String selectedColor) {
+        String baseStyle = "-fx-background-radius: 20px; -fx-text-fill: black;";
+        button.setStyle(baseStyle + "-fx-background-color: " + defaultColor + ";");
+
+        button.setOnMouseEntered(event -> {
+            if (!button.isSelected()) {
+                button.setStyle(baseStyle + "-fx-background-color: " + hoverColor + ";");
+            }
+        });
+
+        button.setOnMouseExited(event -> {
+            if (!button.isSelected()) {
+                button.setStyle(baseStyle + "-fx-background-color: " + defaultColor + ";");
+            }
+        });
+
+        button.setOnMousePressed(event -> button.setStyle(baseStyle + "-fx-background-color: " + pressColor + ";"));
+        button.setOnMouseReleased(event -> {
+            if (!button.isSelected()) {
+                button.setStyle(baseStyle + "-fx-background-color: " + hoverColor + ";");
+            }
+        });
+    }
+
+    /**
+     * Resets a button to its default style.
+     *
+     * @param button       The button to reset.
+     * @param defaultColor The default background color.
+     */
+    private void resetButtonStyle(ToggleButton button, String defaultColor) {
+        String baseStyle = "-fx-background-radius: 20px; -fx-text-fill: black;";
+        button.setStyle(baseStyle + "-fx-background-color: " + defaultColor + ";");
+    }
+
+    /**
+     * Retains the selected style for a button.
+     *
+     * @param button        The button to retain the selected style.
+     * @param selectedColor The background color when selected.
+     */
+    private void retainSelectedStyle(ToggleButton button, String selectedColor) {
+        String baseStyle = "-fx-background-radius: 20px; -fx-text-fill: black;";
+        button.setStyle(baseStyle + "-fx-background-color: " + selectedColor + ";");
+    }
+
+    /**
+     * Sets up hover effects for regular buttons.
+     *
+     * @param button       The button to apply effects to.
+     * @param defaultColor The default background color.
+     * @param hoverColor   The background color on hover.
+     * @param pressColor   The background color on press.
+     */
+    private void applyHoverEffects(Button button, String defaultColor, String hoverColor, String pressColor) {
+        String baseStyle = "-fx-background-radius: 20px; -fx-text-fill: #223843;";
+        button.setStyle(baseStyle + "-fx-background-color: " + defaultColor + ";");
+
+        button.setOnMouseEntered(event -> button.setStyle(baseStyle + "-fx-background-color: " + hoverColor + ";"));
+        button.setOnMouseExited(event -> button.setStyle(baseStyle + "-fx-background-color: " + defaultColor + ";"));
+        button.setOnMousePressed(event -> button.setStyle(baseStyle + "-fx-background-color: " + pressColor + ";"));
+        button.setOnMouseReleased(event -> button.setStyle(baseStyle + "-fx-background-color: " + hoverColor + ";"));
+    }
+
+    /**
+     * Sets up event handlers for navigation and submit functionality.
+     */
+    private void initializeEventHandlers() {
+        backBtn.setOnAction(event -> navigateTo("/MainInterface.fxml"));
+
+        submitBtn.setOnAction(event -> {
             String inputText = journalTextArea.getText();
             JournalEntry journalEntry = new JournalEntry(inputText);
 
@@ -112,96 +199,32 @@ public class LogEmotionController {
             TriggerEntry trigger = new TriggerEntry();
             if (selectedTrigger != null) {
                 switch (selectedTrigger) {
-                    case "WORK":
-                        trigger.setTrigger(Trigger.WORK);
-                        break;
-                    case "SCHOOL":
-                        trigger.setTrigger(Trigger.SCHOOL);
-                        break;
-                    case "SOCIAL":
-                        trigger.setTrigger(Trigger.SOCIAL);
-                        break;
-                    case "LOVE":
-                        trigger.setTrigger(Trigger.LOVE);
-                        break;
-                    case "FAMILY":
-                        trigger.setTrigger(Trigger.FAMILY);
-                        break;
+                    case "WORK" -> trigger.setTrigger(Trigger.WORK);
+                    case "SCHOOL" -> trigger.setTrigger(Trigger.SCHOOL);
+                    case "SOCIAL" -> trigger.setTrigger(Trigger.SOCIAL);
+                    case "LOVE" -> trigger.setTrigger(Trigger.LOVE);
+                    case "FAMILY" -> trigger.setTrigger(Trigger.FAMILY);
                 }
             }
 
             Suggestion suggestion = new Suggestion();
-            suggestion.generateSuggestion(journalEntry, trigger, this.emoji);
+            suggestion.generateSuggestion(journalEntry, trigger, emoji);
 
-            currentLog = new UserLog(LoginController.userObjectId, this.emoji, journalEntry, trigger, suggestion);
+            currentLog = new UserLog(LoginController.userObjectId, emoji, journalEntry, trigger, suggestion);
             MongoCollection<Document> userLogDatabase = MongoDBConnect.getDatabase().getCollection("userLogs");
-            Document userLogDoc = convertUserLogToDocument(currentLog);
-            userLogDatabase.insertOne(userLogDoc);
+            userLogDatabase.insertOne(convertUserLogToDocument(currentLog));
 
             journalDisplay = journalEntry.toString();
             suggestionDisplay = suggestion.toString();
 
             navigateTo("/MoodSuggestionHub.fxml");
         });
-
-        ToggleGroup group = new ToggleGroup();
-        happyBtn.setToggleGroup(group);
-        sadBtn.setToggleGroup(group);
-        blehBtn.setToggleGroup(group);
-        confusedBtn.setToggleGroup(group);
-        angryBtn.setToggleGroup(group);
-        prayingBtn.setToggleGroup(group);
-
-        group.selectedToggleProperty().addListener((observable, oldValue, newValue) -> {
-            if (newValue != null) {
-                ToggleButton selectedButton = (ToggleButton) newValue.getToggleGroup().getSelectedToggle();
-                if (selectedButton != null) {
-                    String selectedEmojiId = selectedButton.getId();
-                    this.emoji = new MoodEntry();
-                    switch (selectedEmojiId) {
-                        case "happyBtn":
-                            this.emoji.setEmoji(Emoji.HAPPY);
-                            break;
-                        case "sadBtn":
-                            this.emoji.setEmoji(Emoji.SAD);
-                            break;
-                        case "blehBtn":
-                            this.emoji.setEmoji(Emoji.BLEH);
-                            break;
-                        case "confusedBtn":
-                            this.emoji.setEmoji(Emoji.CONFUSED);
-                            break;
-                        case "angryBtn":
-                            this.emoji.setEmoji(Emoji.ANGRY);
-                            break;
-                        case "prayingBtn":
-                            this.emoji.setEmoji(Emoji.GRATEFUL);
-                            break;
-                    }
-                }
-            }
-        });
     }
 
-    private void addEmojiPressEffects() {
-        applyPressEffect(happyBtn);
-        applyPressEffect(sadBtn);
-        applyPressEffect(blehBtn);
-        applyPressEffect(confusedBtn);
-        applyPressEffect(angryBtn);
-        applyPressEffect(prayingBtn);
-    }
-
-    private void applyPressEffect(ToggleButton button) {
-        String defaultStyle = "-fx-background-color: transparent;";
-        String pressedStyle = "-fx-background-color: #d1e7dd;";
-
-        button.setStyle(defaultStyle);
-
-        button.setOnMousePressed(event -> button.setStyle(pressedStyle));
-        button.setOnMouseReleased(event -> button.setStyle(defaultStyle));
-    }
-
+    /**
+     * Navigates to a specified FXML page.
+     * @param fxmlFile The path to the FXML file.
+     */
     private void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
@@ -212,14 +235,18 @@ public class LogEmotionController {
         }
     }
 
+    /**
+     * Converts a UserLog object into a MongoDB document.
+     * @param userLog The UserLog object to convert.
+     * @return The MongoDB document representation of the UserLog.
+     */
     public Document convertUserLogToDocument(UserLog userLog) {
-        Document doc = new Document();
-        doc.append("logId", userLog.getLogId());
-        doc.append("date", userLog.getDate().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
-        doc.append("moodEntry", userLog.getMoodEntry().toString());
-        doc.append("journalEntry", userLog.getJournalEntry().toString());
-        doc.append("triggerEntry", userLog.getTriggerEntry().toString());
-        doc.append("suggestion", userLog.getSuggestion().toString());
-        return doc;
+        return new Document()
+                .append("logId", userLog.getLogId())
+                .append("date", userLog.getDate().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))
+                .append("moodEntry", userLog.getMoodEntry().toString())
+                .append("journalEntry", userLog.getJournalEntry().toString())
+                .append("triggerEntry", userLog.getTriggerEntry().toString())
+                .append("suggestion", userLog.getSuggestion().toString());
     }
 }

@@ -61,6 +61,8 @@ public class MoodSuggestionHubController {
     @FXML
     private AnchorPane displayPane;
 
+    private Helper helper;
+
 
     @FXML
     void initialize() throws InstantiationException, IllegalAccessException {
@@ -70,6 +72,10 @@ public class MoodSuggestionHubController {
         assert EntryLabel != null : "fx:id=\"EntryLabel\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert SuggestionDisplay != null : "fx:id=\"SuggestionDisplay\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
         assert SuggestionLabel != null : "fx:id=\"SuggestionLabel\" was not injected: check your FXML file 'MoodSuggestionHub.fxml'.";
+
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
+
         initEventHandlers();
         SuggestionDisplay.setText(LogEmotionController.suggestionDisplay);
         SuggestionDisplay.setEditable(false);
@@ -80,29 +86,9 @@ public class MoodSuggestionHubController {
 
     private void initEventHandlers() {
         backToHomepageBtn.setOnAction(event -> {
-            navigateTo("/MainInterface.fxml");
-            loadSection("/MainInterface.fxml");
+            helper.navigateTo("/MainInterface.fxml");
+            helper.loadSection("/MainInterface.fxml");
 
         });
-    }
-
-    private void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-    // Utility method to load a section into the content area
-    private void loadSection(String fxmlFile) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();  // Load the section FXML
-            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 }

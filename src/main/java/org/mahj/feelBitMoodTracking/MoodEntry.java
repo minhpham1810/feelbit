@@ -20,7 +20,6 @@ package org.mahj.feelBitMoodTracking;
 
 import java.io.Serializable;
 
-import org.mahj.feelBitLogin.UserAccount;
 
 
 /**

@@ -1,17 +1,11 @@
 package org.mahj;
 
-import java.io.IOException;
 import java.net.URL;
-import java.util.Objects;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
 
 /**
  * Class to implement the controllers in the Homepage
@@ -46,6 +40,8 @@ public class MainInterfaceController {
     @FXML
     private AnchorPane displayPane;
 
+    private Helper helper;
+
     @FXML
     void initialize() {
         assert FeelBitLogo != null : "fx:id=\"FeelBitLogo\" was not injected: check your FXML file 'MainInterface.fxml'.";
@@ -56,38 +52,11 @@ public class MainInterfaceController {
         assert WelcomeBanner != null : "fx:id=\"WelcomeBanner\" was not injected: check your FXML file 'MainInterface.fxml'.";
         assert displayPane != null : "fx:id=\"displayPane\" was not injected: check your FXML file 'MainInterface.fxml'.";
 
+        // Initialize Helper with the displayPane
+        helper = new Helper(displayPane);
+
         initEventHandlers();
         addHoverEffects();
-    }
-
-    /**
-     * Helper function to help move from one page to another.
-     *
-     * @param fxmlFile - The fxml file parsed.
-     */
-    private void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * Utility method to load a section into the content area
-     *
-     * @param fxmlFile -parsed fxml file
-     */
-    private void loadSection(String fxmlFile) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();  // Load the section FXML
-            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     /**
@@ -95,16 +64,16 @@ public class MainInterfaceController {
      */
     public void initEventHandlers() {
         this.LogMoodButton.setOnAction(event -> {
-            navigateTo("/LogEmotion.fxml");
-            loadSection("/LogEmotion.fxml");
+            helper.navigateTo("/LogEmotion.fxml");
+            helper.loadSection("/LogEmotion.fxml");
         });
         this.ViewJournalEntryButton.setOnAction(event -> {
-            navigateTo("/Journal History.fxml");
-            loadSection("/Journal History.fxml");
+            helper.navigateTo("/Journal History.fxml");
+            helper.loadSection("/Journal History.fxml");
         });
         this.ViewStatGraphButton.setOnAction(event -> {
-            navigateTo("/MoodStats.fxml");
-            loadSection("/MoodStats.fxml");
+            helper.navigateTo("/MoodStats.fxml");
+            helper.loadSection("/MoodStats.fxml");
         });
     }
 
