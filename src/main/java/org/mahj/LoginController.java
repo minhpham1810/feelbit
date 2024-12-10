@@ -90,6 +90,9 @@ public class LoginController {
         addButtonHoverEffects();
     }
 
+    /**
+     * Implement the controllers of the login button.
+     */
     public void initEventHandlers() {
         loginBtn.setOnAction(event -> {
             UserAccount userDatabase = new UserAccount();
@@ -126,6 +129,9 @@ public class LoginController {
         });
     }
 
+    /**
+     * Implement the hover effect for the login button.
+     */
     private void addButtonHoverEffects() {
         String defaultStyle = "-fx-background-color: #7F8281; -fx-background-radius: 20px; -fx-text-fill: #eee7e7;";
         String hoverStyle = "-fx-background-color: #5A5D5C; -fx-background-radius: 20px; -fx-text-fill: #ffffff;";
