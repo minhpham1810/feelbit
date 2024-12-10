@@ -7,6 +7,9 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.ResourceBundle;
+
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -18,6 +21,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import org.bson.Document;
+import org.mahj.feelBitLogin.MongoDBConnect;
+
+import static org.mahj.LoginController.userObjectId;
 
 
 public class MoodStatsController {
@@ -75,13 +82,34 @@ public class MoodStatsController {
     }
     // Method to update the mood data from the logs (this should be connected to your data source)
     private void updateMoodData() {
-        // Example data (You can fetch this from the user logs or database)
-        moodData.put("Happy", 5);
-        moodData.put("Sad", 3);
-        moodData.put("Angry", 2);
-        moodData.put("Bleh", 1);
-        moodData.put("Confused", 4);
-        moodData.put("Grateful", 6);
+
+        moodData.put("Happy", 0);
+        moodData.put("Sad", 0);
+        moodData.put("Angry", 0);
+        moodData.put("Bleh", 0);
+        moodData.put("Confused", 0);
+        moodData.put("Grateful", 0);
+
+        MongoCollection<Document> userLogDatabase = MongoDBConnect.getDatabase().getCollection("userLogs");
+        for (Document doc: userLogDatabase.find(Filters.eq("logId", userObjectId))) {
+            System.out.println(doc);
+            String mood = doc.getString("moodEntry");
+            switch (mood) {
+                case "HAPPY":
+                    moodData.put("Happy", moodData.get("Happy") + 1);
+                case "SAD":
+                    moodData.put("Sad", moodData.get("Sad") + 1);
+                case "ANGRY":
+                    moodData.put("Angry", moodData.get("Angry") + 1);
+                case "BLEH":
+                    moodData.put("Bleh", moodData.get("Bleh") + 1);
+                case "CONFUSED":
+                    moodData.put("Confused", moodData.get("Confused") + 1);
+                case "GRATEFUL":
+                    moodData.put("Grateful", moodData.get("Grateful") + 1);
+            }
+        }
+        System.out.println(moodData);
     }
 
     // Method to update the pie chart based on the mood data
@@ -95,32 +123,11 @@ public class MoodStatsController {
         moodPieChart.setData(pieChartData);
     }
 
-    // Utility method to navigate to another scene
-    private void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 
-    // Utility method to load a section into the content area
-    private void loadSection(String fxmlFile) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();  // Load the section FXML
-            displayPane.getChildren().setAll(newSection);  // Replace the content of the StackPane
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-    }
     private void initEventHandlers() {
         backBtn.setOnAction(event -> {
             helper.navigateTo("/MainInterface.fxml");
-            helper.navigateTo("/MainInterface.fxml");
+            helper.loadSection("/MainInterface.fxml");
 //            navigateTo("/MainInterface.fxml");
 //            loadSection("/MainInterface.fxml");
         });
