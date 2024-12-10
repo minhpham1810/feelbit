@@ -114,12 +114,6 @@ public class JournalHistoryController {
         });
 
 
-        // Event handler for ComboBox selection
-//        journalComboBox.setOnAction(event -> {
-//            String selectedEntryLabel = journalComboBox.getSelectionModel().getSelectedItem();
-//            textDisplay.setText(displayFullEntry(selectedEntryLabel));
-//            textDisplay.setEditable(false);
-//        });
         journalComboBox.valueProperty().addListener((observable, oldValue, newValue) -> {
             String selectedEntryLabel = journalComboBox.getSelectionModel().getSelectedItem();
             textDisplay.setText(displayFullEntry(selectedEntryLabel));

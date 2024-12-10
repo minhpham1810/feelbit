@@ -128,8 +128,6 @@ public class MoodStatsController {
         backBtn.setOnAction(event -> {
             helper.navigateTo("/MainInterface.fxml");
             helper.loadSection("/MainInterface.fxml");
-//            navigateTo("/MainInterface.fxml");
-//            loadSection("/MainInterface.fxml");
         });
     }
 

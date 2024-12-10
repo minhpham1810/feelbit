@@ -1,17 +1,11 @@
 package org.mahj;
 
-import java.io.IOException;
 import java.net.URL;
-import java.util.Objects;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
-import javafx.stage.Stage;
 
 /**
  * Class to implement the controllers in the Homepage
@@ -72,20 +66,14 @@ public class MainInterfaceController {
         this.LogMoodButton.setOnAction(event -> {
             helper.navigateTo("/LogEmotion.fxml");
             helper.loadSection("/LogEmotion.fxml");
-//            navigateTo("/LogEmotion.fxml");
-//            loadSection("/LogEmotion.fxml");
         });
         this.ViewJournalEntryButton.setOnAction(event -> {
             helper.navigateTo("/Journal History.fxml");
             helper.loadSection("/Journal History.fxml");
-//            navigateTo("/Journal History.fxml");
-//            loadSection("/Journal History.fxml");
         });
         this.ViewStatGraphButton.setOnAction(event -> {
             helper.navigateTo("/MoodStats.fxml");
-            helper.navigateTo("/MoodStats.fxml");
-//            navigateTo("/MoodStats.fxml");
-//            loadSection("/MoodStats.fxml");
+            helper.loadSection("/MoodStats.fxml");
         });
     }
 

@@ -22,9 +22,6 @@ package org.mahj.feelBitMoodTracking;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import org.mahj.feelBitLogin.UserAccount;
-
-import static org.mahj.feelBitMoodTracking.LogFile.*;
 
 /**
  * Class representing a user's journal log.
