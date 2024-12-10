@@ -61,3 +61,9 @@ their most commonly entered emotions. Press the button of your choice.
 5. Upon completion of entering your emotion log (pressing the first button and selecting emoticon, trigger, writing an entry, 
 and pressing submit), you’ll be taken to a page that congratulates you on your submission and summarizes your journal entry,
 along with API generated wellness tips.
+
+CITATIONS:
+Gemini API: https://ai.google.dev/gemini-api/docs?gad_source=1&gclid=Cj0KCQiA88a5BhDPARIsAFj595iOYmguyoxQiM8C_ol5Vq8vN6kP8gcU66kQGRJJCnrqiv2hpYbLvGsaAlYhEALw_wcB
+MongoDb: https://www.mongodb.com/resources/products/mongodb-version-history
+StackOverflow (FXML): https://www.mongodb.com/resources/products/mongodb-version-history
+
