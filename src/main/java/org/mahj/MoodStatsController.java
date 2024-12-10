@@ -26,7 +26,9 @@ import org.mahj.feelBitLogin.MongoDBConnect;
 
 import static org.mahj.LoginController.userObjectId;
 
-
+/**
+ * Class that is used to implement the controllers in the moodStats page.
+ */
 public class MoodStatsController {
 
 
@@ -77,10 +79,11 @@ public class MoodStatsController {
 
         updateMoodData();
         updateChart();
-
-
     }
-    // Method to update the mood data from the logs (this should be connected to your data source)
+
+    /**
+     * Method to update the mood data from the logs (this should be connected to your data source)
+     */
     private void updateMoodData() {
 
         moodData.put("Happy", 0);
@@ -112,7 +115,9 @@ public class MoodStatsController {
         System.out.println(moodData);
     }
 
-    // Method to update the pie chart based on the mood data
+    /**
+     * Method to update the pie chart based on the mood data.
+     */
     private void updateChart() {
         ObservableList<PieChart.Data> pieChartData = FXCollections.observableArrayList();
 
@@ -123,7 +128,9 @@ public class MoodStatsController {
         moodPieChart.setData(pieChartData);
     }
 
-
+    /**
+     * Implements the back button controllers.
+     */
     private void initEventHandlers() {
         backBtn.setOnAction(event -> {
             helper.navigateTo("/MainInterface.fxml");

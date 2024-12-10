@@ -33,6 +33,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 
+/**
+ * Class that is used to implement the controllers in the moodSuggestionHub page.
+ */
 public class MoodSuggestionHubController {
     @FXML
     private ResourceBundle resources;
@@ -84,6 +87,9 @@ public class MoodSuggestionHubController {
 
     }
 
+    /**
+     * Implement the button events to navigate back to homepage.
+     */
     private void initEventHandlers() {
         backToHomepageBtn.setOnAction(event -> {
             helper.navigateTo("/MainInterface.fxml");

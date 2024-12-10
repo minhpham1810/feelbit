@@ -121,7 +121,6 @@ public class JournalHistoryController {
         });
     }
 
-
     /**
      * Loads the journal entries for the logged-in user from MongoDB
      * and fills the ComboBox with labeled entries.
@@ -159,7 +158,6 @@ public class JournalHistoryController {
         journalComboBox.setItems(observableEntries);
     }
 
-
     /**
      * Displays the full journal entry when clicked.
      */
@@ -191,9 +189,6 @@ public class JournalHistoryController {
         }
         return "";
     }
-
-
-
 
     /**
      * Formats the journal entry with a label.

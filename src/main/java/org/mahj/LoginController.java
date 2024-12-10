@@ -39,6 +39,9 @@ import org.mahj.feelBitLogin.UserAccount;
 import org.bson.Document;
 import com.mongodb.client.model.Filters;
 
+/**
+ * Implements the controller of login page.
+ */
 public class LoginController {
 
     @FXML
@@ -70,6 +73,8 @@ public class LoginController {
 
     public static String userObjectId;
 
+    private Helper helper;
+
     @FXML
     void initialize() {
         assert createNewAccount != null : "fx:id=\"createNewAccount\" was not injected: check your FXML file 'Login.fxml'.";
@@ -80,28 +85,9 @@ public class LoginController {
         assert usernameInput != null : "fx:id=\"usernameInput\" was not injected: check your FXML file 'Login.fxml'.";
         assert popUpLabel != null : "fx:id=\"popUpLabel\" was not injected: check your FXML file 'Login.fxml'.";
 
+        helper = new Helper(displayPane);
         initEventHandlers();
         addButtonHoverEffects();
-    }
-
-    public void navigateTo(String fxmlFile) {
-        try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
-            Stage stage = (Stage) displayPane.getScene().getWindow();
-            stage.setScene(new Scene(root));
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public void loadSection(String fxmlFile) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlFile));
-            AnchorPane newSection = loader.load();
-            displayPane.getChildren().setAll(newSection);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
     }
 
     public void initEventHandlers() {
@@ -122,8 +108,8 @@ public class LoginController {
                 popUpLabel.setText("Login successful! Redirecting...");
                 PauseTransition delay = new PauseTransition(Duration.seconds(1));
                 delay.setOnFinished(e -> {
-                    navigateTo("/MainInterface.fxml");
-                    loadSection("/MainInterface.fxml");
+                    helper.navigateTo("/MainInterface.fxml");
+                    helper.loadSection("/MainInterface.fxml");
                 });
                 delay.play();
             } else {
@@ -135,8 +121,8 @@ public class LoginController {
         });
 
         createNewAccount.setOnAction(actionEvent -> {
-            navigateTo("/CreateAccount.fxml");
-            loadSection("/CreateAccount.fxml");
+            helper.navigateTo("/CreateAccount.fxml");
+            helper.loadSection("/CreateAccount.fxml");
         });
     }
 
