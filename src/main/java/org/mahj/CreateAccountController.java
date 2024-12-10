@@ -12,9 +12,11 @@
 * Package: org.mahj
 * Class: CreateAccountController
 *
-* Description:
+* Description: The CreateAccountController class handles the logic and interactions for the "Create Account" page of
+* the application. It validates user input, creates new accounts, and navigates between pages.
 *
-* ****************************************
+*
+*
 */
 package org.mahj;
 
@@ -36,7 +38,6 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import org.bson.Document;
 import org.mahj.feelBitLogin.UserAccount;
-
 
 public class CreateAccountController {
 
@@ -64,6 +65,9 @@ public class CreateAccountController {
     @FXML
     private AnchorPane displayPane;
 
+    /**
+     * Initializes the controller, setting up event handlers and hover effects.
+     */
     @FXML
     void initialize() {
         assert createAccLogo != null : "fx:id=\"createAccLogo\" was not injected: check your FXML file 'CreateAccount.fxml'.";
@@ -77,6 +81,10 @@ public class CreateAccountController {
         addButtonHoverEffects();
     }
 
+    /**
+     * Sets up event handlers for the "Create Account" button.
+     * Handles validation of input fields, account creation, and navigation.
+     */
     private void initEventHandlers() {
         createAccountBtn.setOnAction(event -> {
             String username = crtAccUsername.getText().strip();
@@ -109,6 +117,9 @@ public class CreateAccountController {
         });
     }
 
+    /**
+     * Adds hover and press effects to the "Create Account" button for a better user experience.
+     */
     private void addButtonHoverEffects() {
         String defaultStyle = "-fx-background-color: #7F8281; -fx-background-radius: 10px; -fx-text-fill: #f5f0f0;";
         String hoverStyle = "-fx-background-color: #5A5D5C; -fx-background-radius: 10px; -fx-text-fill: #ffffff;";
@@ -122,6 +133,11 @@ public class CreateAccountController {
         createAccountBtn.setOnMouseReleased(event -> createAccountBtn.setStyle(hoverStyle));
     }
 
+    /**
+     * Navigates to the specified FXML page.
+     *
+     * @param fxmlFile The path to the FXML file to load.
+     */
     private void navigateTo(String fxmlFile) {
         try {
             Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource(fxmlFile)));
