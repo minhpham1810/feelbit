@@ -2,6 +2,8 @@
 
 A mood-tracking web app. Log your mood with an emoji, an intensity score, optional triggers and a journal note, review your history, see your mood distribution, and get an AI-generated self-care suggestion.
 
+This branch (`spring-react`) is a refurbished rewrite of the original CSCI 205 class project: the `main` branch holds that original submission — a JavaFX desktop app with MongoDB persistence. This branch replaces that with a Spring Boot REST API, a PostgreSQL database, and a React web frontend, while keeping the original palette, emotion set, and screen layout.
+
 ## Architecture
 
 ```
@@ -35,9 +37,9 @@ A mood-tracking web app. Log your mood with an emoji, an intensity score, option
 The whole stack — Postgres, backend, frontend — runs in containers. Only Docker is required.
 
 ```bash
-git clone https://github.com/minhpham1810/feelbit.git
-cd feelbit
-git checkout java-electron
+git clone https://github.com/minhpham1810/feelbit_original.git
+cd feelbit_original
+git checkout spring-react
 
 # optional: real secrets (defaults work for local dev)
 cp /dev/null .env && cat >> .env <<'EOF'
@@ -99,6 +101,7 @@ Run tests with `gradle test`.
 | `DB_USER` / `DB_PASSWORD` | backend | `feelbit` / `feelbit` | Database credentials |
 | `JWT_SECRET` | backend | dev placeholder | HMAC key for signing tokens — set a real 32+ char secret in production |
 | `GEMINI_API_KEY` | backend | empty | Enables AI suggestions; empty → built-in fallback text |
+| `GEMINI_MODEL` | backend | `gemini-flash-latest` | Gemini model id to call; the `-latest` alias tracks Google's current flash model so it doesn't break when older dated models are retired |
 | `CORS_ORIGINS` | backend | `http://localhost:5173` | Allowed browser origins |
 | `VITE_API_BASE_URL` | frontend build | `http://localhost:8080` | API origin baked into the bundle |
 
@@ -147,5 +150,5 @@ feelbit/
 
 ## Branch history
 
-- `main` — original JavaFX desktop app (CSCI 205 project, MongoDB-backed)
-- `java-electron` — current: Spring Boot + PostgreSQL backend, React web frontend
+- `main` — the original CSCI 205 class submission: a JavaFX desktop app with MongoDB persistence. Unrelated to the stack described in this README.
+- `spring-react` — current: this refurbished rewrite (Spring Boot + PostgreSQL backend, React web frontend). Superseded the `java-electron` branch, which packaged the React frontend as an Electron desktop app before that layer was dropped in favor of a plain web app.
