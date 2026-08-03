@@ -4,7 +4,7 @@ plugins {
     id 'io.spring.dependency-management' version '1.1.6'
 }
 
-group = 'org.mahj'
+group = 'feelbit'
 version = '1.0.0'
 
 java {
@@ -28,9 +28,6 @@ dependencies {
     runtimeOnly 'org.postgresql:postgresql'
     implementation 'org.flywaydb:flyway-core'
     implementation 'org.flywaydb:flyway-database-postgresql'
-
-    // Maps PostgreSQL text[] to List<String> (triggers column)
-    implementation 'io.hypersistence:hypersistence-utils-hibernate-63:3.9.0'
 
     implementation 'com.auth0:java-jwt:4.4.0'
 
